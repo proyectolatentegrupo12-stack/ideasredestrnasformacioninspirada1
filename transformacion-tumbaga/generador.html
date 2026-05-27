@@ -1,0 +1,1939 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Transformación Inspirada SAS — Generador de Contenido</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bronze-dark: #3D1C02;
+    --bronze-mid: #6B3A1F;
+    --bronze: #8B5E3C;
+    --bronze-light: #C4956A;
+    --bronze-shine: #D4A96A;
+    --bronze-pale: #EDD9B8;
+    --gold: #B8860B;
+    --gold-light: #D4AF37;
+    --cream: #F5EFE6;
+    --cream-dark: #EDE0CC;
+    --charcoal: #1A1A1A;
+    --charcoal-mid: #2C2C2C;
+    --text-muted: #6B6560;
+    --white: #FDFAF6;
+    --success: #4A7C59;
+    --fire: #C0392B;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Montserrat', sans-serif;
+    background: var(--charcoal);
+    color: var(--cream);
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  /* ===== HEADER ===== */
+  header {
+    position: relative;
+    background: linear-gradient(135deg, var(--bronze-dark) 0%, var(--bronze-mid) 50%, var(--bronze-dark) 100%);
+    padding: 0;
+    overflow: hidden;
+    border-bottom: 2px solid var(--gold);
+  }
+
+  .header-texture {
+    position: absolute;
+    inset: 0;
+    background-image: 
+      repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(180,130,60,0.03) 10px, rgba(180,130,60,0.03) 20px);
+    pointer-events: none;
+  }
+
+  .header-content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 48px;
+  }
+
+  .logo-area {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .logo-icon {
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+  }
+
+  .logo-text h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--gold-light);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+
+  .logo-text p {
+    font-size: 9px;
+    letter-spacing: 4px;
+    color: var(--bronze-pale);
+    text-transform: uppercase;
+    font-weight: 300;
+  }
+
+  .header-nav {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .streak-badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(180,134,11,0.15);
+    border: 1px solid var(--gold);
+    padding: 8px 16px;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+
+  .streak-badge:hover { background: rgba(180,134,11,0.25); }
+
+  .streak-fire {
+    font-size: 18px;
+    animation: flicker 2s infinite alternate;
+  }
+
+  @keyframes flicker {
+    0% { transform: scale(1) rotate(-2deg); }
+    100% { transform: scale(1.1) rotate(2deg); }
+  }
+
+  .streak-count {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--gold-light);
+  }
+
+  .streak-label {
+    font-size: 9px;
+    color: var(--bronze-pale);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+  }
+
+  /* ===== HERO BANNER ===== */
+  .hero-banner {
+    background: linear-gradient(180deg, var(--bronze-dark) 0%, var(--charcoal) 100%);
+    padding: 40px 48px 32px;
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 48px;
+    align-items: center;
+    border-bottom: 1px solid rgba(180,130,60,0.2);
+  }
+
+  .hero-left h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 42px;
+    font-weight: 300;
+    color: var(--cream);
+    line-height: 1.15;
+    margin-bottom: 12px;
+  }
+
+  .hero-left h2 span {
+    color: var(--gold-light);
+    font-weight: 700;
+  }
+
+  .hero-left p {
+    font-size: 13px;
+    color: var(--bronze-pale);
+    line-height: 1.7;
+    max-width: 500px;
+    font-weight: 300;
+    letter-spacing: 0.5px;
+  }
+
+  .hero-date {
+    font-size: 11px;
+    color: var(--gold);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    font-weight: 500;
+  }
+
+  /* ===== MASCOT ===== */
+  .mascot-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .mascot-stage {
+    font-size: 11px;
+    color: var(--bronze-light);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  .mascot-svg-wrap {
+    position: relative;
+    width: 160px;
+    height: 220px;
+  }
+
+  .mascot-progress-wrap {
+    width: 100%;
+    max-width: 200px;
+  }
+
+  .mascot-progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    color: var(--bronze-light);
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+  }
+
+  .mascot-progress-bar {
+    height: 4px;
+    background: rgba(180,130,60,0.2);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .mascot-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--bronze), var(--gold-light));
+    border-radius: 2px;
+    transition: width 1s ease;
+  }
+
+  /* ===== MAIN LAYOUT ===== */
+  .main-content {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 0;
+    min-height: calc(100vh - 300px);
+  }
+
+  .content-area {
+    padding: 40px 48px;
+    border-right: 1px solid rgba(180,130,60,0.15);
+  }
+
+  .sidebar {
+    padding: 40px 32px;
+    background: rgba(255,255,255,0.02);
+  }
+
+  /* ===== SECTION TITLES ===== */
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(180,134,11,0.4), transparent);
+  }
+
+  /* ===== IDEA CARD ===== */
+  .idea-of-day {
+    background: linear-gradient(135deg, rgba(61,28,2,0.6) 0%, rgba(107,58,31,0.3) 100%);
+    border: 1px solid rgba(180,130,60,0.4);
+    border-left: 4px solid var(--gold-light);
+    padding: 28px 32px;
+    margin-bottom: 32px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .idea-of-day::before {
+    content: '';
+    position: absolute;
+    top: -30px; right: -30px;
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(180,134,11,0.1) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .idea-tag {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--bronze-dark);
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    margin-bottom: 16px;
+  }
+
+  .idea-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--cream);
+    line-height: 1.3;
+    margin-bottom: 12px;
+  }
+
+  .idea-description {
+    font-size: 13px;
+    color: var(--bronze-pale);
+    line-height: 1.8;
+    font-weight: 300;
+  }
+
+  .idea-network-tags {
+    display: flex;
+    gap: 8px;
+    margin-top: 16px;
+    flex-wrap: wrap;
+  }
+
+  .network-tag {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border: 1px solid;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .network-tag.instagram { color: #E1306C; border-color: #E1306C; }
+  .network-tag.instagram:hover, .network-tag.instagram.active { background: #E1306C; color: white; }
+  .network-tag.facebook { color: #4267B2; border-color: #4267B2; }
+  .network-tag.facebook:hover, .network-tag.facebook.active { background: #4267B2; color: white; }
+  .network-tag.linkedin { color: #0077B5; border-color: #0077B5; }
+  .network-tag.linkedin:hover, .network-tag.linkedin.active { background: #0077B5; color: white; }
+  .network-tag.tiktok { color: #69C9D0; border-color: #69C9D0; }
+  .network-tag.tiktok:hover, .network-tag.tiktok.active { background: #69C9D0; color: var(--charcoal); }
+
+  /* ===== STEP BY STEP ===== */
+  .steps-container {
+    display: none;
+  }
+
+  .steps-container.visible {
+    display: block;
+    animation: fadeIn 0.4s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .steps-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .network-icon-big {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+  }
+
+  .network-icon-big.instagram { background: linear-gradient(135deg, #f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%); }
+  .network-icon-big.facebook { background: #4267B2; }
+  .network-icon-big.linkedin { background: #0077B5; }
+  .network-icon-big.tiktok { background: #010101; }
+
+  .step-item {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 20px;
+    position: relative;
+  }
+
+  .step-item:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: 14px;
+    top: 32px;
+    bottom: -4px;
+    width: 1px;
+    background: linear-gradient(180deg, rgba(180,130,60,0.4), transparent);
+  }
+
+  .step-number {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--bronze-mid);
+    border: 1px solid var(--bronze-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--gold-light);
+    flex-shrink: 0;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 14px;
+  }
+
+  .step-content h4 {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--bronze-pale);
+    margin-bottom: 4px;
+    letter-spacing: 0.5px;
+  }
+
+  .step-content p {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  .caption-box {
+    background: rgba(61,28,2,0.5);
+    border: 1px solid rgba(180,130,60,0.3);
+    padding: 16px 20px;
+    margin-top: 20px;
+    font-size: 12px;
+    line-height: 1.8;
+    color: var(--bronze-pale);
+    font-style: italic;
+    position: relative;
+  }
+
+  .caption-box::before {
+    content: '«';
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    color: var(--gold);
+    position: absolute;
+    top: -8px;
+    left: 12px;
+    line-height: 1;
+  }
+
+  .caption-label {
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: var(--gold);
+    text-transform: uppercase;
+    font-style: normal;
+    font-weight: 600;
+    margin-bottom: 8px;
+    display: block;
+  }
+
+  .hashtag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 12px;
+  }
+
+  .hashtag {
+    font-size: 11px;
+    color: var(--bronze-light);
+    background: rgba(107,58,31,0.3);
+    padding: 3px 8px;
+    border-radius: 2px;
+    font-weight: 300;
+  }
+
+  /* ===== COMPLETE BUTTON ===== */
+  .complete-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    padding: 14px;
+    margin-top: 28px;
+    background: linear-gradient(135deg, var(--bronze-mid), var(--bronze));
+    border: 1px solid var(--gold);
+    color: var(--gold-light);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .complete-btn::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+    transition: left 0.5s;
+  }
+
+  .complete-btn:hover::before { left: 100%; }
+  .complete-btn:hover { background: linear-gradient(135deg, var(--bronze), var(--bronze-light)); transform: translateY(-1px); }
+  .complete-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+  .complete-btn.done { background: linear-gradient(135deg, var(--success), #2d5a38); border-color: #6dba8d; color: #a8e6bb; }
+
+  /* ===== IDEAS BANK (sidebar) ===== */
+  .mini-idea-card {
+    padding: 14px 16px;
+    border: 1px solid rgba(180,130,60,0.2);
+    margin-bottom: 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+    border-left: 2px solid var(--bronze);
+    background: rgba(255,255,255,0.02);
+  }
+
+  .mini-idea-card:hover {
+    border-color: rgba(180,130,60,0.5);
+    background: rgba(107,58,31,0.15);
+    transform: translateX(2px);
+  }
+
+  .mini-idea-card.active {
+    border-left-color: var(--gold-light);
+    background: rgba(107,58,31,0.25);
+  }
+
+  .mini-idea-title {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--bronze-pale);
+    margin-bottom: 4px;
+    line-height: 1.3;
+  }
+
+  .mini-idea-meta {
+    font-size: 10px;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .mini-idea-done {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 14px;
+    color: var(--success);
+    display: none;
+  }
+
+  .mini-idea-card.completed .mini-idea-done { display: block; }
+
+  /* ===== EMAIL REGISTRATION ===== */
+  .email-box {
+    background: linear-gradient(135deg, rgba(61,28,2,0.8), rgba(107,58,31,0.4));
+    border: 1px solid var(--gold);
+    padding: 24px;
+    margin-top: 32px;
+  }
+
+  .email-box h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    color: var(--gold-light);
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+
+  .email-box p {
+    font-size: 11px;
+    color: var(--bronze-pale);
+    line-height: 1.7;
+    margin-bottom: 16px;
+    font-weight: 300;
+  }
+
+  .email-input {
+    width: 100%;
+    background: rgba(0,0,0,0.3);
+    border: 1px solid rgba(180,130,60,0.4);
+    padding: 10px 14px;
+    color: var(--cream);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    outline: none;
+    transition: border-color 0.2s;
+    margin-bottom: 10px;
+  }
+
+  .email-input:focus { border-color: var(--gold); }
+  .email-input::placeholder { color: var(--text-muted); }
+
+  .email-btn {
+    width: 100%;
+    padding: 10px;
+    background: var(--gold);
+    border: none;
+    color: var(--bronze-dark);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .email-btn:hover { background: var(--gold-light); }
+
+  .email-success {
+    display: none;
+    font-size: 12px;
+    color: #6dba8d;
+    text-align: center;
+    padding: 10px;
+    background: rgba(74,124,89,0.15);
+    border: 1px solid rgba(74,124,89,0.3);
+  }
+
+  /* ===== CALENDAR STRIP ===== */
+  .calendar-strip {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+    margin-bottom: 24px;
+  }
+
+  .cal-day {
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: 500;
+    border: 1px solid rgba(180,130,60,0.15);
+    cursor: default;
+    letter-spacing: 0;
+    color: var(--text-muted);
+    transition: all 0.2s;
+  }
+
+  .cal-day.completed {
+    background: rgba(74,124,89,0.2);
+    border-color: rgba(74,124,89,0.5);
+    color: #6dba8d;
+  }
+
+  .cal-day.today {
+    border-color: var(--gold);
+    color: var(--gold-light);
+    font-weight: 700;
+  }
+
+  .cal-day.missed {
+    background: rgba(192,57,43,0.1);
+    border-color: rgba(192,57,43,0.3);
+    color: rgba(192,57,43,0.6);
+  }
+
+  /* ===== STATS ===== */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+
+  .stat-card {
+    background: rgba(61,28,2,0.4);
+    border: 1px solid rgba(180,130,60,0.2);
+    padding: 12px;
+    text-align: center;
+  }
+
+  .stat-value {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--gold-light);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 9px;
+    color: var(--text-muted);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  /* ===== GENERATE BTN ===== */
+  .gen-btn {
+    width: 100%;
+    padding: 12px;
+    background: transparent;
+    border: 1px solid var(--bronze-light);
+    color: var(--bronze-pale);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .gen-btn:hover {
+    background: rgba(107,58,31,0.3);
+    border-color: var(--gold);
+    color: var(--gold-light);
+  }
+
+  /* ===== MODAL ===== */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+    backdrop-filter: blur(4px);
+  }
+
+  .modal-overlay.active {
+    opacity: 1;
+    pointer-events: all;
+  }
+
+  .modal {
+    background: var(--charcoal-mid);
+    border: 1px solid var(--gold);
+    padding: 40px;
+    max-width: 480px;
+    width: 90%;
+    transform: scale(0.95);
+    transition: transform 0.3s;
+    position: relative;
+  }
+
+  .modal-overlay.active .modal { transform: scale(1); }
+
+  .modal h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    color: var(--gold-light);
+    margin-bottom: 16px;
+  }
+
+  .modal p {
+    font-size: 12px;
+    color: var(--bronze-pale);
+    line-height: 1.8;
+    margin-bottom: 12px;
+    font-weight: 300;
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 16px; right: 16px;
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-size: 20px;
+    cursor: pointer;
+    transition: color 0.2s;
+    line-height: 1;
+  }
+  .modal-close:hover { color: var(--gold-light); }
+
+  /* ===== TOAST ===== */
+  .toast {
+    position: fixed;
+    bottom: 32px;
+    right: 32px;
+    background: var(--bronze-mid);
+    border: 1px solid var(--gold);
+    color: var(--cream);
+    padding: 16px 24px;
+    font-size: 13px;
+    font-weight: 500;
+    z-index: 2000;
+    transform: translateY(80px);
+    opacity: 0;
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    max-width: 360px;
+    letter-spacing: 0.3px;
+  }
+
+  .toast.show {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    border-top: 1px solid rgba(180,130,60,0.2);
+    padding: 20px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(0,0,0,0.2);
+  }
+
+  footer p {
+    font-size: 10px;
+    color: var(--text-muted);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .footer-divider {
+    width: 40px;
+    height: 1px;
+    background: var(--bronze);
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 900px) {
+    .header-content { padding: 16px 20px; }
+    .hero-banner { grid-template-columns: 1fr; padding: 24px 20px; }
+    .hero-left h2 { font-size: 28px; }
+    .mascot-container { flex-direction: row; justify-content: center; align-items: center; }
+    .main-content { grid-template-columns: 1fr; }
+    .content-area { padding: 24px 20px; }
+    .sidebar { padding: 24px 20px; border-top: 1px solid rgba(180,130,60,0.15); }
+    footer { flex-direction: column; gap: 8px; padding: 16px 20px; text-align: center; }
+    .stats-grid { grid-template-columns: repeat(4, 1fr); }
+    .calendar-strip { grid-template-columns: repeat(7, 1fr); }
+  }
+
+  /* ===== ANIMATIONS ===== */
+  @keyframes shimmer {
+    0% { background-position: -200% center; }
+    100% { background-position: 200% center; }
+  }
+
+  .gold-shimmer {
+    background: linear-gradient(90deg, var(--gold) 0%, var(--gold-light) 50%, var(--gold) 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shimmer 3s linear infinite;
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-texture"></div>
+  <div class="header-content">
+    <div class="logo-area">
+      <svg class="logo-icon" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="52" height="52" rx="2" fill="rgba(61,28,2,0.6)"/>
+        <rect x="1" y="1" width="50" height="50" rx="1.5" stroke="#B8860B" stroke-width="0.5"/>
+        <!-- Stylized figure / torch -->
+        <circle cx="26" cy="12" r="5" fill="#8B5E3C" stroke="#D4AF37" stroke-width="0.8"/>
+        <path d="M20 22 Q26 18 32 22 L34 40 Q26 43 18 40 Z" fill="#6B3A1F" stroke="#D4AF37" stroke-width="0.6"/>
+        <path d="M18 40 L16 48 M34 40 L36 48" stroke="#8B5E3C" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M20 28 L16 32 M32 28 L36 32" stroke="#8B5E3C" stroke-width="1.5" stroke-linecap="round"/>
+        <!-- Gold accent lines -->
+        <path d="M8 2 L8 10 M44 2 L44 10 M2 8 L10 8 M42 8 L50 8" stroke="#B8860B" stroke-width="0.5"/>
+        <path d="M8 50 L8 42 M44 50 L44 42 M2 44 L10 44 M42 44 L50 44" stroke="#B8860B" stroke-width="0.5"/>
+      </svg>
+      <div class="logo-text">
+        <h1>Transformación Inspirada</h1>
+        <p>SAS · Arte en Bronce · Esculturas Únicas</p>
+      </div>
+    </div>
+    <div class="header-nav">
+      <div class="streak-badge" id="streakBadge" onclick="showStreakInfo()">
+        <span class="streak-fire">🔥</span>
+        <span class="streak-count" id="streakDisplay">0</span>
+        <span class="streak-label">días de<br>racha</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero-banner">
+  <div class="hero-left">
+    <div class="hero-date" id="heroDate">Cargando fecha...</div>
+    <h2>Idea de Contenido<br>para <span class="gold-shimmer" id="networkLabel">Instagram</span></h2>
+    <p>Cada día, una nueva idea para mostrarle al mundo la maestría artística de Transformación Inspirada. El bronce cuenta historias que las palabras no pueden — tu contenido digital es el puente entre el arte y quienes aún no lo conocen.</p>
+  </div>
+  <div class="mascot-container">
+    <div class="mascot-stage" id="mascotStageName">Boceto en Arcilla</div>
+    <div class="mascot-svg-wrap" id="mascotWrap"></div>
+    <div class="mascot-progress-wrap">
+      <div class="mascot-progress-label">
+        <span>Evolución</span>
+        <span id="mascotPct">0%</span>
+      </div>
+      <div class="mascot-progress-bar">
+        <div class="mascot-progress-fill" id="mascotFill" style="width:0%"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main-content">
+  <!-- LEFT: Content Area -->
+  <div class="content-area">
+    <div class="section-title">Idea del Día</div>
+
+    <!-- IDEA CARD -->
+    <div class="idea-of-day" id="ideaCard">
+      <div class="idea-tag" id="ideaCategory">Proceso Creativo</div>
+      <div class="idea-title" id="ideaTitle">Cargando idea del día...</div>
+      <div class="idea-description" id="ideaDesc"></div>
+      <div class="idea-network-tags">
+        <span class="network-tag instagram active" onclick="selectNetwork('instagram')">Instagram</span>
+        <span class="network-tag facebook" onclick="selectNetwork('facebook')">Facebook</span>
+        <span class="network-tag linkedin" onclick="selectNetwork('linkedin')">LinkedIn</span>
+        <span class="network-tag tiktok" onclick="selectNetwork('tiktok')">TikTok</span>
+      </div>
+    </div>
+
+    <!-- STEPS CONTAINER -->
+    <div class="section-title">Paso a Paso</div>
+
+    <div id="stepsContainer" class="steps-container visible"></div>
+
+    <!-- CAPTION BOX -->
+    <div class="caption-box" id="captionBox" style="display:none">
+      <span class="caption-label">Caption sugerido</span>
+      <div id="captionText"></div>
+      <div class="hashtag-list" id="hashtagList"></div>
+    </div>
+
+    <!-- COMPLETE BUTTON -->
+    <button class="complete-btn" id="completeBtn" onclick="markComplete()">
+      ✦ Marcar como Publicado Hoy ✦
+    </button>
+  </div>
+
+  <!-- RIGHT: Sidebar -->
+  <div class="sidebar">
+
+    <!-- STREAK STATS -->
+    <div class="section-title">Tu Progreso</div>
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-value" id="statStreak">0</div>
+        <div class="stat-label">Racha actual</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="statBest">0</div>
+        <div class="stat-label">Mejor racha</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="statTotal">0</div>
+        <div class="stat-label">Días totales</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="statLevel">1</div>
+        <div class="stat-label">Nivel bronce</div>
+      </div>
+    </div>
+
+    <!-- CALENDAR -->
+    <div class="section-title">Este Mes</div>
+    <div class="calendar-strip" id="calendarStrip"></div>
+
+    <!-- IDEAS BANK -->
+    <div class="section-title">Más Ideas</div>
+    <button class="gen-btn" onclick="generateNewIdeas()">⟳ &nbsp;Generar nuevas ideas</button>
+    <div id="ideasBank"></div>
+
+    <!-- EMAIL BOX -->
+    <div class="email-box">
+      <h3>Recordatorios Diarios</h3>
+      <p>Recibe cada mañana un recordatorio personalizado con la idea del día y un mensaje sobre la importancia de construir tu presencia digital. El contenido constante es la diferencia entre una empresa que existe y una que crece.</p>
+      <input class="email-input" type="email" id="emailInput" placeholder="tucorreo@empresa.com">
+      <button class="email-btn" onclick="subscribeEmail()">Activar Recordatorios</button>
+      <div class="email-success" id="emailSuccess">
+        ✓ ¡Registrado! Recibirás tu primer recordatorio mañana.
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>Transformación Inspirada SAS · Arte en Bronce</p>
+  <div class="footer-divider"></div>
+  <p>El arte permanece. Tu huella digital también.</p>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="streakModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <h2 id="modalTitle">Tu Mascota de Bronce</h2>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ==========================================
+//  DATA
+// ==========================================
+
+const IDEAS = [
+  {
+    category: "Proceso Creativo",
+    title: "El Nacimiento de una Escultura: De la Arcilla al Bronce",
+    description: "Muestra el proceso completo de cómo nace una escultura en bronce. Desde el primer boceto en papel, pasando por el modelado en arcilla, hasta el vaciado final en bronce. Esta transparencia genera fascinación y confianza.",
+    networks: {
+      instagram: {
+        label: "Instagram",
+        steps: [
+          { title: "Prepara un carrusel de 5 fotos", body: "Selecciona imágenes cronológicas del proceso: boceto, modelado en arcilla, molde de silicona, vaciado en cera, fundición en bronce y pieza terminada. Mínimo 5 slides." },
+          { title: "Edita con consistencia visual", body: "Usa el mismo filtro o preset para todas las fotos. Tonos cálidos y dorados para reforzar la identidad del bronce. Apps recomendadas: Lightroom Mobile o VSCO." },
+          { title: "Diseña la portada del carrusel", body: "La primera imagen es crucial. Usa el antes y después más impactante o escribe sobre la foto: 'De arcilla a eternidad'." },
+          { title: "Graba un Reel de apoyo", body: "Un video corto (15-30 seg) mostrando el timelapse del proceso. Música instrumental épica. Compártelo el mismo día." },
+          { title: "Publica en horario prime", body: "Para audiencias colombianas, los mejores horarios son: 12pm-1pm o 7pm-9pm. Usa el programador nativo de Instagram." }
+        ],
+        caption: "Del barro informe nace lo eterno. Cada escultura que creamos en @transformacioninspirada comienza como un sueño en nuestras manos y termina siendo una obra que desafía el tiempo. ✨ ¿Cuál fue el momento más transformador de este proceso? Cuéntanos 👇",
+        hashtags: ["#EsculturaEnBronce", "#ArteColombia", "#ProcesoCreativo", "#Bronce", "#Escultura", "#TransformacionInspirada", "#ArteHecho AMano", "#FundicionBronce", "#ArteBogota"]
+      },
+      facebook: {
+        label: "Facebook",
+        steps: [
+          { title: "Crea un álbum fotográfico", body: "En Facebook, los álbumes tienen mayor alcance orgánico. Crea uno titulado 'Proceso: [nombre de la pieza]' con 10-20 fotos bien descritas." },
+          { title: "Escribe una historia completa", body: "Facebook favorece textos más largos. Narra la historia de esta escultura: ¿para quién fue? ¿qué simboliza? ¿cuánto tiempo tomó? El contexto genera engagement." },
+          { title: "Etiqueta la ubicación", body: "Agrega la ciudad donde se realizó la obra. Aumenta el alcance local." },
+          { title: "Comparte en grupos de arte", body: "Comparte la publicación en grupos colombianos de arte, coleccionismo y arquitectura. Sin spam — solo cuando el contenido sea genuinamente valioso." },
+          { title: "Responde comentarios en las primeras 2 horas", body: "El algoritmo de Facebook premia las publicaciones con interacción rápida. Estate pendiente y responde con entusiasmo." }
+        ],
+        caption: "Hoy queremos mostrarte algo que rara vez se ve: el viaje completo de una escultura en bronce. Desde la primera marca en arcilla hasta la pieza terminada que vivirá por generaciones. En Transformación Inspirada SAS, cada obra es una conversación entre el artista y la eternidad.",
+        hashtags: ["#EsculturasBronce", "#ArteColombia", "#TransformacionInspirada", "#FundicionArtistica"]
+      },
+      linkedin: {
+        label: "LinkedIn",
+        steps: [
+          { title: "Enfoca el ángulo empresarial", body: "En LinkedIn habla de: tiempo de producción, técnica artesanal, número de etapas del proceso, materiales. Los profesionales quieren entender el 'cómo'." },
+          { title: "Destaca el valor del trabajo artesanal", body: "Menciona la inversión de horas, la expertise acumulada, la diferenciación frente a piezas industriales." },
+          { title: "Usa formato de artículo nativo", body: "LinkedIn favorece los artículos largos. Escribe un post-artículo de 400-600 palabras con las fotos integradas." },
+          { title: "Etiqueta clientes y colaboradores", body: "Si la obra fue un encargo, etiqueta a la empresa cliente (con permiso). Esto amplifica el alcance enormemente." },
+          { title: "Termina con una pregunta de reflexión", body: "Ej: '¿Cómo integraría una escultura de bronce en la identidad visual de su organización?' Invita a la conversación comercial." }
+        ],
+        caption: "La fundición en bronce es uno de los procesos más exigentes del arte contemporáneo. En Transformación Inspirada SAS invertimos [X] horas en cada pieza, atravesando 12 etapas técnicas que combinan tradición milenaria con precisión artística. El resultado: obras que incrementan su valor con el tiempo y definen espacios corporativos y privados.",
+        hashtags: ["#ArteCorporativo", "#Esculturas", "#ProcesoArtesanal", "#TransformacionInspirada", "#InversionEnArte"]
+      },
+      tiktok: {
+        label: "TikTok",
+        steps: [
+          { title: "Graba el proceso en video vertical", body: "TikTok es 100% vertical (9:16). Graba con el celular en posición vertical todo el proceso. Incluso videos de baja producción funcionan si muestran algo fascinante." },
+          { title: "Usa el formato 'POV o satisfactorio'", body: "Inicio con texto: 'POV: Así nace una escultura de bronce' o muestra la textura del metal con macro. Los videos 'satisfactorios' tienen millones de vistas." },
+          { title: "Elige música trending", body: "Busca en TikTok sonidos trending que encajen con el estado contemplativo del arte. La música correcta puede multiplicar el alcance x10." },
+          { title: "Duración óptima: 15-30 segundos", body: "Para proceso creativo, los videos cortos y rápidos funcionan mejor. Muestra solo los momentos más visualmente impactantes." },
+          { title: "Publica entre 6pm-9pm", body: "El horario prime en TikTok Colombia es tarde-noche. Usa los analytics de la cuenta para afinar con el tiempo." }
+        ],
+        caption: "El bronce que ves aquí tardó 3 semanas en existir ✨ #EsculturasBronce #ArteColombia #TransformacionInspirada #Bronce #Satisfying #Arte",
+        hashtags: ["#EsculturasBronce", "#ArteColombia", "#Bronce", "#Satisfying", "#Arte", "#Artesania"]
+      }
+    }
+  },
+  {
+    category: "Detrás de Cámara",
+    title: "Un Día en el Taller: La Magia que No Todos Ven",
+    description: "Documenta un día real de trabajo en el taller. Las personas se enamoran de la autenticidad — mostrar el sudor, la dedicación y los pequeños detalles humaniza la marca y genera una conexión emocional genuina.",
+    networks: {
+      instagram: {
+        label: "Instagram",
+        steps: [
+          { title: "Haz un Story en tiempo real", body: "Durante el día de trabajo, publica 6-10 Stories mostrando momentos del proceso: el café de la mañana en el taller, las herramientas dispuestas, el artista trabajando, una frase del día." },
+          { title: "Usa stickers interactivos", body: "En las Stories añade: encuesta ('¿Sabías que el bronce tarda X semanas en curar?'), pregunta ('¿Qué pieza te gustaría ver?'), cuenta regresiva al reveal de una obra." },
+          { title: "Cierra con un Reel del día", body: "Al final del día, monta un mini-documental de 30-45 seg con los mejores clips. Añade texto explicativo sobre cada momento." },
+          { title: "Publica en el feed como carrusel", body: "Las mejores 5-8 fotos del día van al feed como carrusel. Escribe un caption que narre la historia del día de forma poética y honesta." },
+          { title: "Responde a las preguntas del sticker", body: "Si usaste el sticker de preguntas, responde cada una en una Story adicional. Esto fideliza la audiencia." }
+        ],
+        caption: "Las 6am en el taller huelen a café, arcilla húmeda y posibilidades. Nadie te cuenta que antes de la escultura perfecta hay días de manos sucias, decisiones difíciles y el silencio de quien conversa con la materia. Esto es Transformación Inspirada — en su forma más honesta. 🔥",
+        hashtags: ["#DetrasDelArte", "#TallerDeEscultura", "#ArtesanosDeColombia", "#BronceArtistico", "#TransformacionInspirada", "#ArteProceso", "#VidaDeArtista"]
+      },
+      facebook: {
+        label: "Facebook",
+        steps: [
+          { title: "Transmite en vivo desde el taller", body: "Facebook Live desde el taller, aunque sea 15 minutos, genera un alcance orgánico enorme. Muestra el proceso, responde preguntas en tiempo real." },
+          { title: "Crea una publicación narrativa", body: "Escribe como si fuera una bitácora del día. 'Hoy en el taller...' seguido de una descripción vívida. Las personas aman la narrativa honesta." },
+          { title: "Comparte en grupos de artesanía", body: "Grupos de artesanos colombianos, coleccionistas de arte, grupos de decoración premium. Tu audiencia está ahí." },
+          { title: "Programa el post para el día siguiente", body: "Un 'día en el taller' publicado a las 7am del día siguiente, cuando las personas están despertando, tiene mayor engagement." },
+          { title: "Pide recomendaciones directas", body: "Termina el post con: '¿Conoces a alguien que busque una escultura única? Etiquétalo aquí 👇'. El referido directo funciona." }
+        ],
+        caption: "Hoy les dejamos entrar al taller. Al lugar donde el tiempo se mide en capas de arcilla, no en horas. Al espacio donde los materiales más humildes se convierten en obras que outliving a sus creadores. ¿Qué ven en estas imágenes? ¿Arte, trabajo, magia?",
+        hashtags: ["#TallerDeArte", "#ArteColombia", "#TransformacionInspirada", "#EsculturasBronce"]
+      },
+      linkedin: {
+        label: "LinkedIn",
+        steps: [
+          { title: "Documenta la jornada laboral", body: "Describe las actividades del día desde una perspectiva de gestión: qué decisiones se tomaron, qué desafíos se resolvieron, qué aprendizajes dejó el día." },
+          { title: "Habla de productividad artística", body: "¿Cuántas horas dedicó el artista? ¿Qué porcentaje del proyecto avanzó? Estos datos concretos interesan a los profesionales." },
+          { title: "Menciona proyectos corporativos", body: "Si el taller está trabajando en un encargo corporativo (hotel, empresa, institución), mencionarlo (sin violar NDA) genera interés comercial." },
+          { title: "Publica en martes o miércoles", body: "En LinkedIn el mejor engagement es martes-jueves entre 8am y 12pm. Estos días tienen mayor tráfico profesional." },
+          { title: "Conecta con el mensaje de marca", body: "¿Qué dice este día de trabajo sobre los valores de Transformación Inspirada? La autenticidad, la excelencia, la dedicación. Explícitalo." }
+        ],
+        caption: "En Transformación Inspirada SAS, un día 'ordinario' de taller implica: 8+ horas de trabajo artesanal, 3 tipos distintos de herramientas especializadas, 1 decisión técnica crucial sobre temperatura de fundición y 0 atajos. La excelencia en bronce no se negocia.",
+        hashtags: ["#ArtesaniaDeCalidad", "#EmpresaColombia", "#TransformacionInspirada", "#ArteCorporativo", "#Manufactura"]
+      },
+      tiktok: {
+        label: "TikTok",
+        steps: [
+          { title: "Formato 'A day in my life'", body: "Los 'day in my life' funcionan increíblemente en TikTok. Graba clips cortos durante todo el día — llegada al taller, cada etapa del trabajo, el resultado al final." },
+          { title: "Usa transiciones creativas", body: "Las transiciones de manos-herramienta son muy populares. Aprende 2-3 transiciones básicas en TikTok para hacer el video más dinámico." },
+          { title: "Agrega texto explicativo en pantalla", body: "Cada clip debe tener texto breve explicando qué está pasando. '6am: preparando la arcilla', '2pm: primer vaciado', etc." },
+          { title: "Duración: 60-90 segundos", body: "Para un 'day in my life', TikTok permite hasta 3 minutos, pero 60-90 seg es el punto dulce para retención completa." },
+          { title: "Responde comentarios con videos", body: "Si alguien pregunta algo en los comentarios, respóndele con un video explicativo. TikTok premia esta interacción." }
+        ],
+        caption: "Un día real en nuestro taller de esculturas en bronce 🔥 ¿Lo sabías? #Arte #Bronce #Taller #TallerDeArte #ArteColombia #TransformacionInspirada #DayInMyLife",
+        hashtags: ["#DayInMyLife", "#TallerDeArte", "#Bronce", "#ArteColombia", "#Escultura"]
+      }
+    }
+  },
+  {
+    category: "Educación",
+    title: "5 Cosas que No Sabías del Bronce",
+    description: "El contenido educativo sobre el material posiciona a Transformación Inspirada como expertos de referencia. Cuando las personas aprenden algo nuevo y valioso, recuerdan a quien se lo enseñó.",
+    networks: {
+      instagram: {
+        label: "Instagram",
+        steps: [
+          { title: "Diseña un carrusel educativo", body: "Crea 6 slides: Portada + 5 datos curiosos + slide final con CTA. Cada slide debe ser visualmente independiente pero parte de una serie coherente." },
+          { title: "Usa tipografía que impacte", body: "Los datos más sorprendentes en letra grande, la explicación en texto más pequeño. Contrasta para jerarquizar la información visualmente." },
+          { title: "Añade datos verificables", body: "Menciona fechas, culturas históricas, temperaturas de fundición, composición química. Los datos concretos dan credibilidad al experto." },
+          { title: "Guarda el mejor dato para el último slide", body: "El último slide antes del CTA debe tener el dato más sorprendente o la afirmación más memorable. Esto hace que las personas guarden el carrusel." },
+          { title: "Pide que lo compartan", body: "El último slide: 'Comparte esto con alguien que ame el arte' + tu logo. El contenido educativo es el más compartido orgánicamente." }
+        ],
+        caption: "El bronce lleva 5,000 años entre nosotros — y aún tiene secretos 🏛️ Después de ver esto, nunca verás una escultura de la misma manera. ¿Cuál te sorprendió más? Comenta el número 👇 (Y guarda esto — lo vas a querer compartir)",
+        hashtags: ["#CuriositiesArt", "#Bronce", "#HistoriaDelArte", "#Escultura", "#DidYouKnow", "#TransformacionInspirada", "#ArteHistorico", "#FundicionBronce"]
+      },
+      facebook: {
+        label: "Facebook",
+        steps: [
+          { title: "Escribe un artículo completo", body: "Facebook tolera textos largos mejor que Instagram. Escribe los 5 datos con desarrollo completo — 3-4 párrafos cada uno. Las personas lo leerán si el tema es interesante." },
+          { title: "Incluye fuentes históricas", body: "Menciona: la aleación exacta del bronce, en qué museos del mundo hay esculturas de bronce famosas, cuánto duran vs. otros materiales." },
+          { title: "Inicia con una pregunta provocadora", body: "Abre el post con: '¿Sabías que la Estatua de la Libertad es en realidad de cobre y no de bronce? ¿Y que la diferencia importa?' Esto detiene el scroll." },
+          { title: "Comparte en grupos de historia y arte", body: "El contenido educativo se comparte naturalmente en grupos de historia, arte y cultura. Compártelo tú mismo en 3-4 grupos relevantes." },
+          { title: "Añade un link a tu web o WhatsApp", body: "Al final: 'Si quieres una pieza en bronce que dure generaciones, escríbenos' + botón de contacto." }
+        ],
+        caption: "Hoy queremos compartir 5 cosas fascinantes sobre el material con el que trabajamos cada día. El bronce no es solo un metal — es 5,000 años de historia humana, arte y civilización fundidos en una sola aleación. Toma 3 minutos para leer esto; verás las esculturas diferente para siempre.",
+        hashtags: ["#HistoriaDelBronce", "#ArteColombia", "#TransformacionInspirada", "#Esculturas"]
+      },
+      linkedin: {
+        label: "LinkedIn",
+        steps: [
+          { title: "Angulo profesional: inversión y valor", body: "En LinkedIn enfoca los datos hacia el ángulo de negocio: el bronce como inversión, su durabilidad vs. otros materiales, su presencia en arquitectura corporativa global." },
+          { title: "Menciona proyectos icónicos mundiales", body: "El Toro de Wall Street, El Pensador de Rodin, estatuas en la ONU — son de bronce. Conectar tu trabajo con ese legado es poderoso." },
+          { title: "Usa el formato 'datos' de LinkedIn", body: "Publica los 5 datos como bullets cortos, cada uno con un emoji relevante. Este formato tiene alta tasa de lectura completa en LinkedIn." },
+          { title: "Habla de ROI del arte corporativo", body: "Las empresas que invierten en arte para sus espacios reportan mejor ambiente laboral y mayor percepción de valor de marca. Conecta esto con el bronce." },
+          { title: "Cierra con una propuesta directa", body: "LinkedIn es para negocios. Termina con: 'Si está pensando en arte para su empresa, conversemos — explíquenos su visión.' CTA directo al DM o correo." }
+        ],
+        caption: "5 datos sobre el bronce que todo directivo que piensa en arte para su empresa debería conocer:\n\n🏛️ El bronce dura 3,000+ años sin degradarse\n⚗️ Es una aleación de cobre (88%) y estaño (12%)\n📈 Las esculturas de bronce aprecian en valor con el tiempo\n🌍 El 40% del arte público mundial es en bronce\n✋ Cada pieza artesanal es irrepetible — nunca habrá dos iguales",
+        hashtags: ["#InversionEnArte", "#ArteCorporativo", "#TransformacionInspirada", "#Bronce", "#OfficeDesign"]
+      },
+      tiktok: {
+        label: "TikTok",
+        steps: [
+          { title: "Formato 'cosas que no sabías'", body: "Comienza con: 'Detente — nunca adivinas de qué está hecho el bronce'. Este gancho detiene el scroll de inmediato." },
+          { title: "Un dato por cada 5 segundos", body: "Ritmo rápido: presenta cada dato visualmente con texto en pantalla + narración en voz. 5 datos = 25-30 segundos de video." },
+          { title: "Graba mientras trabajas", body: "Di los datos mientras realizas el trabajo en el taller. La acción visual + información = retención altísima." },
+          { title: "Usa el dueto de TikTok", body: "Busca un video viral sobre arte o historia y haz un dueto añadiendo tu contexto experto." },
+          { title: "Pide que lo compartan con otros artistas", body: "Al final: 'Etiqueta a alguien que ame el arte' — este CTA simple duplica el alcance." }
+        ],
+        caption: "5 secretos del bronce que te volarán la mente 🤯 #Bronce #CuriositiesArt #Arte #DidYouKnow #EsculturasBronce #TransformacionInspirada",
+        hashtags: ["#DidYouKnow", "#Bronce", "#Arte", "#Historia", "#CuriositiesArt"]
+      }
+    }
+  },
+  {
+    category: "Testimonio",
+    title: "La Historia Detrás de Esta Escultura: El Cliente que Llora al Verla",
+    description: "Los testimonios y revelaciones de encargos especiales son el contenido más poderoso para vender. Cuando las personas ven la emoción real de un cliente recibiendo su obra, desean tener esa misma experiencia.",
+    networks: {
+      instagram: {
+        label: "Instagram",
+        steps: [
+          { title: "Graba el momento del reveal", body: "Con el permiso del cliente, graba el momento exacto en que ve su escultura terminada por primera vez. La reacción emocional auténtica es oro en redes sociales." },
+          { title: "Narra la historia en el caption", body: "¿Por qué encargaron la escultura? ¿Era un regalo? ¿Un memorial? ¿Un símbolo de logro? Cuéntalo con detalle sin revelar datos privados." },
+          { title: "Before/after: boceto vs. resultado", body: "Muestra el boceto inicial y la pieza terminada en el mismo slide. El contraste visual es impactante." },
+          { title: "Pide permiso para etiquetar", body: "Si el cliente lo permite, etiquétalo. Su red verá la publicación y amplifica exponencialmente el alcance." },
+          { title: "Responde a cada comentario", body: "Los posts de testimonio generan preguntas como '¿Cómo puedo pedir una?' Responde siempre con el proceso de contacto claro." }
+        ],
+        caption: "Cuando Don Carlos recibió esta escultura, no pudo decir nada durante casi un minuto. Era el retrato en bronce de su padre, fallecido el año pasado. 'Es como si estuviera aquí', dijo finalmente. Estos son los momentos por los que hacemos lo que hacemos. ✨ El bronce no solo decora — preserve lo que más amamos.",
+        hashtags: ["#MemorialBronce", "#EsculturaPorEncargo", "#TransformacionInspirada", "#RetratoBronce", "#AmorEterno", "#EsculturaPersonalizada", "#BronzeArt"]
+      },
+      facebook: {
+        label: "Facebook",
+        steps: [
+          { title: "Publica la historia completa", body: "Facebook permite (y premia) las historias largas y emocionales. Escribe 400-600 palabras narrando la historia completa del cliente y su obra." },
+          { title: "Sube un video del reveal", body: "Un video del cliente recibiendo la escultura, aunque sea de 30 segundos, tiene un alcance orgánico enorme en Facebook. Las personas lloran y comparten." },
+          { title: "Etiqueta al cliente (con permiso)", body: "Si el cliente acepta ser etiquetado, su red de contactos verá la publicación. Cada etiquetado puede multiplicar el alcance x5." },
+          { title: "Pide que compartan si les emocionó", body: "Al final: 'Si esta historia te llegó al corazón, compártela. Nunca sabes quién necesita saber que esto es posible.' El contenido emocional es el más compartido." },
+          { title: "Mantén la privacidad del cliente", body: "Nunca publiques datos personales sin permiso explícito. La confianza es la base del trabajo de encargo." }
+        ],
+        caption: "Queremos contarles una historia. La historia de una escultura que tomó 6 semanas, 200 horas de trabajo y un amor infinito por crear. La historia de una familia que ahora tiene a su ser querido presente en bronce, para siempre. Lean hasta el final — lo vale.",
+        hashtags: ["#HistoriaDeArte", "#EsculturaPersonalizada", "#TransformacionInspirada", "#BronceMemorial"]
+      },
+      linkedin: {
+        label: "LinkedIn",
+        steps: [
+          { title: "Enfoca en el caso de negocio", body: "Para LinkedIn, muestra cómo esta escultura resolvió una necesidad (memorial corporativo, reconocimiento a fundador, pieza para lobby). El ángulo es el impacto en la organización." },
+          { title: "Destaca el proceso profesional", body: "¿Cuántas reuniones de diseño? ¿Cuántas revisiones? ¿Qué técnicas se usaron? Los profesionales valoran el rigor del proceso." },
+          { title: "Cita al cliente (con permiso)", body: "Una cita textual del cliente sobre la experiencia de trabajar con Transformación Inspirada actúa como testimonio comercial directo." },
+          { title: "Menciona el tiempo y la inversión", body: "Sin revelar precios, puedes mencionar: 'Este proyecto requirió 6 semanas y la colaboración de 4 artistas especializados'. Esto comunica valor." },
+          { title: "Cierra con propuesta de valor", body: "¿Su empresa tiene un aniversario próximo? ¿Un fundador que homenajear? Una escultura en bronce es el reconocimiento que perdura. Contáctenos." }
+        ],
+        caption: "Caso de proyecto: Una empresa centenaria de Bogotá nos encargó el busto en bronce de su fundador para el lobby central. El brief: 'Que todo el que entre sienta el peso de la historia de esta empresa'. Entregamos. 6 semanas, 4 artistas, 1 pieza que define el espacio para siempre. ¿Tiene un proyecto similar en mente?",
+        hashtags: ["#ArteCorporativo", "#BustesBronce", "#TransformacionInspirada", "#PatimoinioCultura", "#CasoDeExito"]
+      },
+      tiktok: {
+        label: "TikTok",
+        steps: [
+          { title: "El reveal: el video más poderoso", body: "Graba el momento en que el cliente ve la escultura por primera vez. No se necesita edición elaborada — la emoción auténtica habla sola." },
+          { title: "Formato 'expectativa vs. realidad'", body: "Muestra el boceto inicial (la idea) y luego la pieza terminada. Este formato de contraste es viral en TikTok." },
+          { title: "Pide reacción al cliente en cámara", body: "Pregúntale al cliente frente a la cámara: '¿Qué sientes al verla?' Las respuestas genuinas generan millones de views." },
+          { title: "Agrega música emotiva", body: "Una pieza instrumental melancólica o inspiradora bajo el video del reveal hace que el contenido emocional tenga el doble de impacto." },
+          { title: "No sobreproduces", body: "En TikTok, los videos 'raw' y auténticos superan frecuentemente a los muy producidos. La emoción real > la calidad técnica." }
+        ],
+        caption: "Su reacción al ver el retrato de su padre en bronce... 🥺 #EsculturasBronce #TransformacionInspirada #Arte #Emocion #BronzeArt",
+        hashtags: ["#EmocionReal", "#BronceArt", "#Escultura", "#TransformacionInspirada", "#ArtePorEncargo"]
+      }
+    }
+  },
+  {
+    category: "Inspiración",
+    title: "Las Grandes Esculturas de Bronce que Cambiaron el Mundo",
+    description: "Posicionar a Transformación Inspirada en la gran conversación del arte mundial. Cuando compartes tu conocimiento sobre las obras maestras globales, tu marca aparece junto a esas referencias.",
+    networks: {
+      instagram: {
+        label: "Instagram",
+        steps: [
+          { title: "Carrusel de obras icónicas", body: "Selecciona 5-7 esculturas famosas en bronce: El Pensador (Rodin), Toro de Wall Street, David de Verrocchio, El beso de Rodin, etc. Usa imágenes libres de copyright (Wikipedia Commons)." },
+          { title: "Añade tu comentario experto", body: "Para cada obra, escribe 1-2 oraciones sobre qué la hace especial técnicamente. Esto te posiciona como autoridad, no solo como comercio." },
+          { title: "Último slide: tu propia obra", body: "El slide final muestra una de tus esculturas, con el texto: 'Y aquí en Colombia, nosotros continuamos esta tradición'. Poderoso cierre." },
+          { title: "Usa el audio de una pieza clásica", body: "Si haces Reel con este contenido, usa una pieza clásica reconocible como música. Esto eleva la percepción de marca." },
+          { title: "Guarda en Destacados de Instagram", body: "Este tipo de contenido educativo de alta calidad debe guardarse en un Destacado titulado 'Arte & Bronce'. Funciona como portafolio siempre visible." }
+        ],
+        caption: "El Pensador de Rodin. El Toro de Wall Street. La Libertad Guiando al Pueblo. Todos en bronce. Hay algo en este metal que los grandes artistas de todos los tiempos eligieron para decir lo más importante. En Transformación Inspirada, llevamos esa tradición a Colombia. 🏛️",
+        hashtags: ["#GrandesEsculturas", "#HistoriaDelArte", "#Bronce", "#Rodin", "#TransformacionInspirada", "#ArteMundial", "#ClasicosDelArte", "#Escultura"]
+      },
+      facebook: {
+        label: "Facebook",
+        steps: [
+          { title: "Galería fotográfica comentada", body: "Crea un álbum en Facebook con las imágenes y describe cada una extensamente. Facebook premia el contenido de galería con comentarios ricos." },
+          { title: "Comparte anécdotas históricas", body: "¿Sabías que El Pensador fue creado originalmente para decorar una puerta? Estas anécdotas enganchan. Busca 3-4 datos sorprendentes por cada obra." },
+          { title: "Conecta con la historia colombiana", body: "Menciona esculturas de bronce icónicas en Colombia. Esto hace el contenido local y relevante para tu audiencia primaria." },
+          { title: "Invita a comentar la favorita", body: "'¿Cuál es tu escultura de bronce favorita del mundo? Cuéntanos 👇' — Esta pregunta simple puede generar decenas de comentarios." },
+          { title: "Programa para el fin de semana", body: "En Facebook, los contenidos culturales y de entretenimiento tienen mejor engagement los sábados y domingos. Ideal para este tipo de post." }
+        ],
+        caption: "Hoy hacemos un viaje mundial por las esculturas en bronce que marcaron la historia. Desde la antigua Grecia hasta el Manhattan moderno. Y al final del post, te contamos qué tienen en común todas ellas... y qué comparten con el trabajo que hacemos en Colombia. ¿Listo para el viaje?",
+        hashtags: ["#ViajeArte", "#GrandesEsculturas", "#TransformacionInspirada", "#HistoriaDelArte"]
+      },
+      linkedin: {
+        label: "LinkedIn",
+        steps: [
+          { title: "Angulo: el arte como señal de poder y permanencia", body: "Las instituciones, empresas y personas con poder siempre han usado el bronce para marcar su legado. Este es el ángulo para LinkedIn." },
+          { title: "Haz un ranking de 'las más valiosas'", body: "'Las 5 esculturas en bronce más costosas del mundo' — un ranking así tiene altísima tasa de clicks en LinkedIn." },
+          { title: "Conecta con inversión en arte", body: "Menciona cómo el arte en bronce ha apreciado en subastas globales. Esto abre la conversación sobre el bronce como inversión." },
+          { title: "Cita museos y casas de subastas", body: "Referencias a Christie's, Sotheby's, MoMA o el Louvre elevan la credibilidad de tu contenido." },
+          { title: "Conecta con tu propuesta local", body: "'Colombia merece sus propias esculturas que pasen a la historia. En Transformación Inspirada, trabajamos para eso.' Cierra con visión y orgullo nacional." }
+        ],
+        caption: "El bronce ha sido la elección de los grandes: Rodin, Donatello, Bourdelle, Giacometti. No es casualidad — el bronce comunica permanencia, valor y visión de largo plazo. Los mismos atributos que las mejores empresas desean proyectar en sus espacios. ¿Qué dice el arte en su organización sobre su visión?",
+        hashtags: ["#InversionArte", "#ArteCorporativo", "#GrandesMaestros", "#Bronce", "#TransformacionInspirada"]
+      },
+      tiktok: {
+        label: "TikTok",
+        steps: [
+          { title: "Formato 'ranking' viral", body: "'Top 5 esculturas de bronce más icónicas' — los rankings son extremadamente virales en TikTok. Cuenta regresiva del 5 al 1." },
+          { title: "Usa imágenes impactantes", body: "Busca fotos en alta resolución de las esculturas (dominio público) y edítalas con zoom dramático para TikTok. La calidad visual importa." },
+          { title: "Tu voz como guía", body: "Narra tú mismo el video. Una voz experta y apasionada sobre arte en español es relativamente rara en TikTok colombiano — eso es diferenciación." },
+          { title: "Giro al final: 'Y esto lo hacemos aquí'", body: "Después del ranking mundial, un corte abrupto a tu taller: 'Y aquí en Bogotá, nosotros hacemos esto'. El contraste sorpresivo es muy efectivo." },
+          { title: "Usa trending sounds pero con twist culto", body: "Usa un audio trending pero combínalo con imágenes de arte clásico. El contraste entre lo popular y lo culto es una fórmula que funciona." }
+        ],
+        caption: "Top 5 esculturas de bronce que te quitarán el aliento 😮 #Arte #TopFive #Escultura #Bronce #TransformacionInspirada #ArteTok",
+        hashtags: ["#ArteTok", "#Top5", "#Escultura", "#Bronce", "#TransformacionInspirada"]
+      }
+    }
+  },
+  {
+    category: "Ventas y CTA",
+    title: "¿Tu Empresa Tiene una Historia que Merece Ser Esculpida?",
+    description: "El contenido de venta directo, bien ejecutado, es fundamental. Sin vergüenza y con confianza en el producto excepcional que ofrecen. Transformación Inspirada crea legado — y eso tiene valor.",
+    networks: {
+      instagram: {
+        label: "Instagram",
+        steps: [
+          { title: "Imagen de impacto total", body: "Para un post de venta, usa la foto más impresionante de tu portafolio. Una sola imagen perfecta supera a un carrusel. La primera impresión debe ser ineludible." },
+          { title: "Caption que vende sin vender", body: "No digas 'cómpranos'. Di: '¿Has pensado qué van a encontrar en tu empresa las personas que lleguen en 50 años?' La pregunta hace la venta." },
+          { title: "CTA claro en la bio y el caption", body: "'Link en bio para agendar una consulta' o 'Escríbenos por WhatsApp'. Un solo CTA, claro y directo. Múltiples opciones paralizan." },
+          { title: "Stories de retargeting", body: "Al día siguiente del post de feed, publica Stories recordando la oferta o el servicio. Muchas personas ven Stories pero no el feed." },
+          { title: "Responde todos los DMs en menos de 2 horas", body: "La velocidad de respuesta convierte interesados en clientes. Activa las notificaciones de DM en Instagram." }
+        ],
+        caption: "Algunas empresas construyen cosas. Otras construyen legado. Un busto en bronce de tu fundador. Una escultura que marque el lobby de tu empresa. Una obra que diga sin palabras quiénes son y a qué vinieron. Eso hacemos nosotros. ¿Conversamos? 📩",
+        hashtags: ["#EsculturasCorporativas", "#LegadoEmpresarial", "#TransformacionInspirada", "#ArteEnBronce", "#EsculturasPorEncargo", "#Colombia", "#InversionEnArte"]
+      },
+      facebook: {
+        label: "Facebook",
+        steps: [
+          { title: "Publica en tu timeline y en grupos", body: "Comparte el post de ventas en grupos de empresarios colombianos, grupos de decoración premium, grupos de coleccionistas." },
+          { title: "Usa la función 'presupuesto'", body: "En el post de Facebook, activa el botón de 'Enviar mensaje' o 'Solicitar presupuesto'. Facilita el primer contacto al máximo." },
+          { title: "Añade precio o rango orientativo", body: "Las personas dudan en contactar cuando no hay ninguna referencia de precio. Puedes mencionar un rango: 'Proyectos desde $X' o 'Consulta gratuita sin compromiso'." },
+          { title: "Pide referidos directamente", body: "¿Conoces a alguien que esté decorando una empresa, hotel o espacio especial? Esta escultura podría ser exactamente lo que busca. Etiquétalo aquí 👇" },
+          { title: "Sigue con Messenger", body: "Activa las respuestas automáticas en Messenger para que quien escriba reciba inmediatamente: 'Gracias por contactarnos. Te respondemos en máximo 2 horas.'" }
+        ],
+        caption: "Si en este momento estás pensando en cómo hacer que tu empresa, proyecto o espacio sea verdaderamente memorable — este post es para ti. Transformación Inspirada SAS crea esculturas en bronce por encargo. Cada pieza es única, artesanal y diseñada para durar generaciones. Escríbenos. La primera consulta es completamente gratuita.",
+        hashtags: ["#EsculturasPorEncargo", "#ArteColombia", "#TransformacionInspirada", "#ProyectoEmpresarial"]
+      },
+      linkedin: {
+        label: "LinkedIn",
+        steps: [
+          { title: "Post de ventas B2B directo", body: "En LinkedIn puedes ser más directo. 'Ofrecemos esculturas en bronce para espacios corporativos, hoteles, instituciones y coleccionistas privados. Proyectos desde diseño hasta instalación.'" },
+          { title: "Menciona categorías de clientes", body: "Hoteles boutique, sedes corporativas, instituciones educativas, centros culturales, viviendas de lujo. Quien se identifique se sentirá llamado directamente." },
+          { title: "Incluye testimonios o casos", body: "Menciona 2-3 proyectos exitosos (con permiso). Los casos concretos en LinkedIn son el mejor vendedor." },
+          { title: "CTA para InMail o WhatsApp Business", body: "Termina con: 'Cuéntenos su proyecto en un mensaje privado o escríbanos directamente [contacto]'. Facilita el primer paso." },
+          { title: "Publica el martes o miércoles a las 9am", body: "Los posts de ventas en LinkedIn tienen mejor respuesta a inicio de semana cuando las personas están tomando decisiones de negocio." }
+        ],
+        caption: "¿Tiene un espacio corporativo que merece ser memorable? Trabajamos con empresas para crear esculturas en bronce únicas: bustos de fundadores y líderes, piezas emblemáticas para lobbies y salas de juntas, monumentos para sedes institucionales y arte exclusivo para proyectos inmobiliarios premium. Consultamos gratis. Creamos para la eternidad.",
+        hashtags: ["#ArteCorporativo", "#EsculturasBronce", "#TransformacionInspirada", "#B2BArt", "#EspaciosCorporativos", "#HotelesLujo"]
+      },
+      tiktok: {
+        label: "TikTok",
+        steps: [
+          { title: "No vendas — muestra el resultado final", body: "En TikTok la venta directa no funciona. Muestra la pieza más impresionante de tu portafolio con texto: 'Hecha a pedido. 100% artesanal. En Colombia.' La pieza vende sola." },
+          { title: "Agrega precio o rango en pantalla", body: "El texto en pantalla con el precio (o 'desde $X') genera clics al bio para saber más. La transparencia de precio en TikTok genera confianza." },
+          { title: "Usa el link en bio", body: "Dirige a tu TikTok bio donde el link lleva a WhatsApp Business o a tu web. Facilita el contacto al máximo." },
+          { title: "Responde con video 'cómo funciona'", body: "En los comentarios, cuando alguien pregunta '¿Cómo hago para pedir una?', responde con un video corto explicando el proceso de encargo paso a paso." },
+          { title: "Coloca el video como Fijado", body: "El mejor video de ventas de tu portafolio debe estar fijado en la parte superior de tu perfil. Es lo primero que ven al entrar a tu cuenta." }
+        ],
+        caption: "Esto lo hacemos a pedido 🔥 100% hecho a mano en Colombia. ¿Te interesa algo único? Link en bio 👆 #EsculturasBronce #HechoEnColombia #TransformacionInspirada #Encargo #Artesanal",
+        hashtags: ["#Encargo", "#HechoEnColombia", "#Artesanal", "#Bronce", "#TransformacionInspirada"]
+      }
+    }
+  },
+  {
+    category: "Estaciones & Festividades",
+    title: "Una Escultura en Bronce: El Regalo que Dura Toda la Vida",
+    description: "Fechas especiales (Navidad, Día del Padre, aniversarios de empresas, grados) son oportunidades perfectas para conectar el arte con la emoción del regalo. El bronce como símbolo de permanencia del afecto.",
+    networks: {
+      instagram: {
+        label: "Instagram",
+        steps: [
+          { title: "Crea contenido de regalo específico", body: "Diseña un carrusel: 'Ideas de esculturas en bronce como regalo' con categorías: para papá, para mamá, para la empresa, para el graduado, para el hogar." },
+          { title: "Activa la urgencia suavemente", body: "Menciona: 'Las esculturas por encargo toman 4-8 semanas. Si piensas en Navidad (o la fecha próxima), ahora es el momento.' Urgencia real, no artificial." },
+          { title: "Muestra el packaging y la entrega", body: "Si tienes fotos del unboxing o la entrega de una obra, úsalas. Las personas quieren imaginar cómo sería recibir o dar ese regalo." },
+          { title: "Usa el formato de lista", body: "'5 razones por las que una escultura en bronce es el regalo definitivo'. Los formatos de lista son los más guardados en Instagram." },
+          { title: "Activa el link de WhatsApp en bio", body: "Durante temporadas especiales, el link en bio debe ir directo a WhatsApp Business con un mensaje precargado: 'Hola, me interesa una escultura como regalo.'" }
+        ],
+        caption: "¿Buscas un regalo que no se vuelva recuerdo olvidado en un cajón? Una escultura en bronce de Transformación Inspirada es el único regalo que mejora con el tiempo — como el amor, como los buenos recuerdos, como las historias que merece la pena contar. 🎁 Consulta sin compromiso — link en bio.",
+        hashtags: ["#RegaloDeArte", "#EsculturaPersonalizada", "#TransformacionInspirada", "#RegaloUnico", "#BronzeGift", "#RegaloDeNavidad", "#RegaloParaPapa"]
+      },
+      facebook: {
+        label: "Facebook",
+        steps: [
+          { title: "Post de temporada con storytelling", body: "Narra la historia de alguien que encargó una escultura como regalo y el impacto emocional que tuvo. Real o ficticio (claramente marcado). El storytelling vende más que cualquier catálogo." },
+          { title: "Crea un evento de 'consulta gratuita'", body: "Crea un Evento de Facebook: 'Semana de consultas gratuitas para regalos especiales en bronce'. Esto genera urgencia y es visible en la agenda de tus seguidores." },
+          { title: "Comparte en grupos de ideas de regalo", body: "En temporadas, los grupos de Facebook donde la gente busca ideas de regalo tienen millones de miembros. Comparte tu post de manera genuina y útil." },
+          { title: "Ofrece facilidades de pago", body: "Si tienes opciones de pago en cuotas o anticipo, mencionarlo en post de regalo baja la barrera de entrada significativamente." },
+          { title: "Publica 6-8 semanas antes de la fecha", body: "El contenido de regalo debe anticiparse a la fecha especial. Para Navidad empieza en octubre. Para Día del Padre en abril. El cliente necesita tiempo para decidir y que se cree la pieza." }
+        ],
+        caption: "¿Cuántos regalos has dado en tu vida que realmente perduraron? La próxima vez que busques algo verdaderamente especial, piensa en esto: una escultura en bronce, hecha a mano, creada específicamente para la persona que amas o aprecias. Nosotros la diseñamos contigo. Ellos la guardarán para siempre.",
+        hashtags: ["#RegaloDeArte", "#BroncePersonalizado", "#TransformacionInspirada", "#RegaloUnico"]
+      },
+      linkedin: {
+        label: "LinkedIn",
+        steps: [
+          { title: "Ángulo: reconocimientos corporativos", body: "Cuando las empresas celebran aniversarios o reconocen a líderes, una escultura en bronce es el reconocimiento definitivo. Posicionar el bronce como 'el Oscar corporativo'." },
+          { title: "Menciona casos de empresas", body: "Cuando grandes empresas homenajean a líderes o cumplen aniversarios, lo hacen con arte permanente. Conecta con esa práctica." },
+          { title: "Campaña de fin de año corporativo", body: "Dic-Ene son meses de presupuesto y planificación. Un post sobre regalos corporativos únicos en bronce llega en el momento correcto de decisión." },
+          { title: "CTA para compras corporativas", body: "Menciona la posibilidad de pedidos múltiples para directivos, o piezas emblema para la empresa. El volumen corporativo tiene sus propias ventajas." },
+          { title: "Destaca la facturación empresarial", body: "Mencionar que emites factura formal y trabajas con áreas de compras corporativas elimina la fricción para empresas medianas y grandes." }
+        ],
+        caption: "Este diciembre, cuando su empresa busque el reconocimiento para el directivo que se retira, el fundador que cumple años, o la sede que inaugura — considere lo que perdura. Una escultura en bronce de Transformación Inspirada no es un gasto: es una declaración. Contáctenos para proyectos corporativos.",
+        hashtags: ["#ReconocimientosCorporativos", "#ArteCorporativo", "#TransformacionInspirada", "#AniversarioEmpresa", "#LiderazgoySuceso"]
+      },
+      tiktok: {
+        label: "TikTok",
+        steps: [
+          { title: "POV: Dar el regalo de tu vida", body: "Formato POV: 'POV: Le das a tu mamá una escultura en bronce de su madre fallecida'. Este tipo de contenido emotivo rompe el algoritmo." },
+          { title: "Cuenta regresiva a la fecha", body: "Con sticker de cuenta regresiva: 'Faltan X días para [fecha]. ¿Ya tienes el regalo más especial?' Urgencia + emoción." },
+          { title: "Colabora con creators de lifestyle", body: "Contacta a influencers colombianos de estilo de vida, hogar o arte para que muestren una pieza. Un unboxing o reveal bien hecho puede ser viral." },
+          { title: "Muestra el proceso como regalo", body: "Video desde el encargo hasta la entrega — como mini-documental del 'viaje del regalo'. Este formato funciona muy bien en fechas especiales." },
+          { title: "Agrega sello de 'hecho en Colombia'", body: "El orgullo colombiano por productos artesanales locales es una corriente fuerte en TikTok. Úsala." }
+        ],
+        caption: "El regalo que te van a agradecer toda la vida 😭💛 Esculturas en bronce hechas a mano en Colombia. #RegaloUnico #HechoEnColombia #TransformacionInspirada #Bronce #RegaloDeVida",
+        hashtags: ["#RegaloUnico", "#HechoEnColombia", "#Bronce", "#RegaloDeVida", "#TransformacionInspirada"]
+      }
+    }
+  }
+];
+
+const MASCOT_STAGES = [
+  { name: "Boceto en Arcilla", min: 0, max: 4 },
+  { name: "Molde en Proceso", min: 5, max: 9 },
+  { name: "Cera Perdida", min: 10, max: 19 },
+  { name: "En Fundición", min: 20, max: 29 },
+  { name: "Bronce Pulido", min: 30, max: 49 },
+  { name: "Estatua Completa", min: 50, max: 99 },
+  { name: "Obra Maestra", min: 100, max: Infinity }
+];
+
+// ==========================================
+//  STATE
+// ==========================================
+
+let state = {
+  streak: 0,
+  bestStreak: 0,
+  totalDays: 0,
+  completedDates: [],
+  subscribedEmails: [],
+  todayComplete: false,
+  currentNetwork: 'instagram',
+  currentIdeaIndex: 0,
+  bankIdeas: []
+};
+
+function loadState() {
+  try {
+    const saved = localStorage.getItem('ti_state');
+    if (saved) {
+      const s = JSON.parse(saved);
+      state = { ...state, ...s };
+    }
+  } catch(e) {}
+}
+
+function saveState() {
+  try {
+    localStorage.setItem('ti_state', JSON.stringify(state));
+  } catch(e) {}
+}
+
+// ==========================================
+//  INIT
+// ==========================================
+
+function init() {
+  loadState();
+  setDate();
+  checkTodayComplete();
+  pickDailyIdea();
+  renderIdea();
+  selectNetwork('instagram');
+  renderMascot();
+  renderStats();
+  renderCalendar();
+  renderIdeasBank();
+  if (state.todayComplete) markCompleteUI();
+}
+
+function setDate() {
+  const now = new Date();
+  const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+  const dateStr = now.toLocaleDateString('es-CO', options);
+  document.getElementById('heroDate').textContent = dateStr.charAt(0).toUpperCase() + dateStr.slice(1);
+}
+
+function checkTodayComplete() {
+  const today = todayStr();
+  state.todayComplete = state.completedDates.includes(today);
+}
+
+function todayStr() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+}
+
+function pickDailyIdea() {
+  const dayOfYear = Math.floor((new Date() - new Date(new Date().getFullYear(), 0, 0)) / 86400000);
+  state.currentIdeaIndex = dayOfYear % IDEAS.length;
+}
+
+function renderIdea() {
+  const idea = IDEAS[state.currentIdeaIndex];
+  document.getElementById('ideaCategory').textContent = idea.category;
+  document.getElementById('ideaTitle').textContent = idea.title;
+  document.getElementById('ideaDesc').textContent = idea.description;
+}
+
+// ==========================================
+//  NETWORK SELECTION
+// ==========================================
+
+function selectNetwork(net) {
+  state.currentNetwork = net;
+
+  // Update tags
+  document.querySelectorAll('.network-tag').forEach(t => t.classList.remove('active'));
+  const tag = document.querySelector(`.network-tag.${net}`);
+  if (tag) tag.classList.add('active');
+
+  // Update label
+  const labels = { instagram: 'Instagram', facebook: 'Facebook', linkedin: 'LinkedIn', tiktok: 'TikTok' };
+  document.getElementById('networkLabel').textContent = labels[net] || net;
+
+  renderSteps(net);
+}
+
+function renderSteps(net) {
+  const idea = IDEAS[state.currentIdeaIndex];
+  const networkData = idea.networks[net];
+  if (!networkData) return;
+
+  const container = document.getElementById('stepsContainer');
+  const networkIcons = {
+    instagram: '📸', facebook: '📘', linkedin: '💼', tiktok: '🎵'
+  };
+
+  let html = `<div class="steps-header">
+    <div class="network-icon-big ${net}">${networkIcons[net]}</div>
+    <div>
+      <div style="font-size:14px;font-weight:600;color:var(--cream)">Guía para ${networkData.label}</div>
+      <div style="font-size:11px;color:var(--text-muted);letter-spacing:1px">Paso a paso</div>
+    </div>
+  </div>`;
+
+  networkData.steps.forEach((step, i) => {
+    html += `<div class="step-item">
+      <div class="step-number">${i + 1}</div>
+      <div class="step-content">
+        <h4>${step.title}</h4>
+        <p>${step.body}</p>
+      </div>
+    </div>`;
+  });
+
+  container.innerHTML = html;
+  container.classList.add('visible');
+
+  // Caption
+  const captionBox = document.getElementById('captionBox');
+  document.getElementById('captionText').innerHTML = networkData.caption;
+  const hashHtml = networkData.hashtags.map(h => `<span class="hashtag">${h}</span>`).join('');
+  document.getElementById('hashtagList').innerHTML = hashHtml;
+  captionBox.style.display = 'block';
+}
+
+// ==========================================
+//  COMPLETE
+// ==========================================
+
+function markComplete() {
+  if (state.todayComplete) return;
+
+  const today = todayStr();
+  state.completedDates.push(today);
+  state.todayComplete = true;
+  state.totalDays++;
+
+  // Calculate streak
+  calculateStreak();
+
+  if (state.streak > state.bestStreak) {
+    state.bestStreak = state.streak;
+  }
+
+  saveState();
+  markCompleteUI();
+  renderMascot();
+  renderStats();
+  renderCalendar();
+
+  showToast(`🔥 ¡Excelente! Racha de ${state.streak} día${state.streak !== 1 ? 's' : ''}. ¡La mascota ha crecido!`);
+}
+
+function markCompleteUI() {
+  const btn = document.getElementById('completeBtn');
+  btn.textContent = '✓ ¡Publicado Hoy!';
+  btn.classList.add('done');
+  btn.disabled = true;
+}
+
+function calculateStreak() {
+  let streak = 0;
+  const today = new Date();
+
+  for (let i = 0; i < 365; i++) {
+    const d = new Date(today);
+    d.setDate(d.getDate() - i);
+    const ds = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+    if (state.completedDates.includes(ds)) {
+      streak++;
+    } else {
+      break;
+    }
+  }
+
+  state.streak = streak;
+}
+
+// ==========================================
+//  MASCOT
+// ==========================================
+
+function getMascotStage(streak) {
+  for (const s of MASCOT_STAGES) {
+    if (streak >= s.min && streak <= s.max) return s;
+  }
+  return MASCOT_STAGES[0];
+}
+
+function getMascotProgress(streak) {
+  const stage = getMascotStage(streak);
+  if (stage.max === Infinity) return 100;
+  const range = stage.max - stage.min + 1;
+  const pos = streak - stage.min;
+  return Math.round((pos / range) * 100);
+}
+
+function renderMascot() {
+  const streak = state.streak;
+  const stage = getMascotStage(streak);
+  const pct = getMascotProgress(streak);
+  const stageIdx = MASCOT_STAGES.indexOf(stage);
+
+  document.getElementById('mascotStageName').textContent = stage.name;
+  document.getElementById('mascotPct').textContent = pct + '%';
+  document.getElementById('mascotFill').style.width = pct + '%';
+
+  // Generate mascot SVG based on stage
+  const wrap = document.getElementById('mascotWrap');
+  wrap.innerHTML = generateMascotSVG(stageIdx, pct);
+
+  // Update stats
+  document.getElementById('streakDisplay').textContent = streak;
+}
+
+function generateMascotSVG(stageIdx, pct) {
+  // Bronze color progression: lighter/more detailed as stage increases
+  const bronzeColors = [
+    { body: '#8B7355', outline: '#6B5A3E', shine: '#A89070' },  // clay/rough
+    { body: '#8B6914', outline: '#6B5210', shine: '#A88020' },  // wax
+    { body: '#7B4A1F', outline: '#5C3615', shine: '#9B6A3F' },  // early bronze
+    { body: '#6B3A1F', outline: '#4C2A10', shine: '#8B5A3F' },  // bronze forming
+    { body: '#5C2D11', outline: '#3C1D08', shine: '#8B5E3C' },  // polished bronze
+    { body: '#4A1F0A', outline: '#2C1205', shine: '#8B6040' },  // finished
+    { body: '#3D1C02', outline: '#1A0800', shine: '#C4956A' },  // masterpiece
+  ];
+
+  const c = bronzeColors[Math.min(stageIdx, bronzeColors.length - 1)];
+  const detailOpacity = 0.2 + (stageIdx * 0.12);
+  const glowOpacity = stageIdx >= 4 ? 0.3 : 0;
+  const hasFullBody = stageIdx >= 2;
+  const hasArms = stageIdx >= 3;
+  const hasPedestal = stageIdx >= 4;
+  const hasShine = stageIdx >= 5;
+  const isComplete = stageIdx >= 6;
+
+  return `<svg viewBox="0 0 160 220" xmlns="http://www.w3.org/2000/svg" width="160" height="220">
+    <defs>
+      <radialGradient id="bodyGrad" cx="40%" cy="30%" r="60%">
+        <stop offset="0%" stop-color="${c.shine}"/>
+        <stop offset="60%" stop-color="${c.body}"/>
+        <stop offset="100%" stop-color="${c.outline}"/>
+      </radialGradient>
+      ${hasShine ? `<radialGradient id="shineGrad" cx="30%" cy="20%" r="50%">
+        <stop offset="0%" stop-color="${c.shine}" stop-opacity="0.8"/>
+        <stop offset="100%" stop-color="${c.shine}" stop-opacity="0"/>
+      </radialGradient>` : ''}
+    </defs>
+
+    ${hasPedestal ? `
+    <!-- Pedestal -->
+    <rect x="35" y="190" width="90" height="20" rx="1" fill="${c.outline}" stroke="${c.shine}" stroke-width="0.5" opacity="0.9"/>
+    <rect x="40" y="195" width="80" height="4" rx="0" fill="${c.shine}" opacity="0.3"/>
+    ` : ''}
+
+    ${hasFullBody ? `
+    <!-- Torso -->
+    <path d="M55 90 Q50 100 48 120 Q46 140 50 160 Q62 168 80 168 Q98 168 110 160 Q114 140 112 120 Q110 100 105 90 Z" fill="url(#bodyGrad)" stroke="${c.outline}" stroke-width="0.8"/>
+    <!-- Chest detail -->
+    <path d="M65 100 Q80 96 95 100 Q98 110 95 118 Q80 122 65 118 Q62 110 65 100" fill="${c.outline}" opacity="${detailOpacity}"/>
+    ` : `
+    <!-- Rough form -->
+    <ellipse cx="80" cy="130" rx="28" ry="40" fill="${c.body}" stroke="${c.outline}" stroke-width="1" opacity="0.7"/>
+    `}
+
+    ${hasArms ? `
+    <!-- Left arm -->
+    <path d="M55 95 Q40 100 35 120 Q33 132 38 140 L42 138 Q40 130 42 118 Q46 102 58 100 Z" fill="url(#bodyGrad)" stroke="${c.outline}" stroke-width="0.7"/>
+    <!-- Right arm -->
+    <path d="M105 95 Q120 100 125 120 Q127 132 122 140 L118 138 Q120 130 118 118 Q114 102 102 100 Z" fill="url(#bodyGrad)" stroke="${c.outline}" stroke-width="0.7"/>
+    <!-- Hands -->
+    <ellipse cx="39" cy="142" rx="5" ry="6" fill="${c.body}" stroke="${c.outline}" stroke-width="0.6"/>
+    <ellipse cx="121" cy="142" rx="5" ry="6" fill="${c.body}" stroke="${c.outline}" stroke-width="0.6"/>
+    ` : ''}
+
+    ${hasFullBody ? `
+    <!-- Legs -->
+    <path d="M58 162 L52 190 L62 190 L68 165 Z" fill="url(#bodyGrad)" stroke="${c.outline}" stroke-width="0.7"/>
+    <path d="M102 162 L108 190 L98 190 L92 165 Z" fill="url(#bodyGrad)" stroke="${c.outline}" stroke-width="0.7"/>
+    <!-- Feet -->
+    <ellipse cx="57" cy="191" rx="8" ry="4" fill="${c.outline}"/>
+    <ellipse cx="103" cy="191" rx="8" ry="4" fill="${c.outline}"/>
+    ` : ''}
+
+    <!-- Head -->
+    <ellipse cx="80" cy="62" rx="${18 + stageIdx * 2}" ry="${20 + stageIdx}}" fill="url(#bodyGrad)" stroke="${c.outline}" stroke-width="0.8"/>
+    
+    <!-- Neck -->
+    <rect x="73" y="78" width="14" height="${hasFullBody ? 14 : 8}" rx="2" fill="${c.body}" stroke="${c.outline}" stroke-width="0.6"/>
+
+    <!-- Face details (appear later) -->
+    ${stageIdx >= 1 ? `
+    <!-- Eyes -->
+    <ellipse cx="73" cy="60" rx="3" ry="3.5" fill="${c.outline}" opacity="0.8"/>
+    <ellipse cx="87" cy="60" rx="3" ry="3.5" fill="${c.outline}" opacity="0.8"/>
+    <!-- Nose bridge -->
+    <path d="M80 58 L80 66" stroke="${c.outline}" stroke-width="0.8" opacity="0.5"/>
+    ` : ''}
+
+    ${stageIdx >= 3 ? `
+    <!-- Ear details -->
+    <ellipse cx="62" cy="63" rx="4" ry="5" fill="${c.body}" stroke="${c.outline}" stroke-width="0.6"/>
+    <ellipse cx="98" cy="63" rx="4" ry="5" fill="${c.body}" stroke="${c.outline}" stroke-width="0.6"/>
+    <!-- Mouth -->
+    <path d="M74 70 Q80 74 86 70" stroke="${c.outline}" stroke-width="0.8" fill="none" opacity="0.6"/>
+    ` : ''}
+
+    ${stageIdx >= 4 ? `
+    <!-- Hair/crown detail -->
+    <path d="M63 48 Q70 38 80 36 Q90 38 97 48" stroke="${c.shine}" stroke-width="1.5" fill="none" opacity="0.5"/>
+    <!-- Finer facial details -->
+    <ellipse cx="73" cy="60" rx="1.5" ry="2" fill="${c.shine}" opacity="0.4"/>
+    <ellipse cx="87" cy="60" rx="1.5" ry="2" fill="${c.shine}" opacity="0.4"/>
+    ` : ''}
+
+    ${hasShine ? `
+    <!-- Shine overlay -->
+    <ellipse cx="70" cy="52" rx="12" ry="16" fill="url(#shineGrad)" opacity="0.4"/>
+    ` : ''}
+
+    ${isComplete ? `
+    <!-- Masterpiece glow effect -->
+    <circle cx="80" cy="62" r="32" fill="none" stroke="${c.shine}" stroke-width="0.5" opacity="0.3"/>
+    <!-- Star accent -->
+    <path d="M80 32 L82 38 L88 38 L83 42 L85 48 L80 44 L75 48 L77 42 L72 38 L78 38 Z" fill="${c.shine}" opacity="0.6"/>
+    <!-- Base nameplate -->
+    <text x="80" y="207" text-anchor="middle" font-family="serif" font-size="6" fill="${c.shine}" opacity="0.8" letter-spacing="2">MAESTRO</text>
+    ` : ''}
+
+    ${stageIdx === 0 ? `
+    <!-- Rough clay look -->
+    <path d="M65 130 Q63 140 66 150" stroke="${c.outline}" stroke-width="1" opacity="0.3"/>
+    <path d="M95 128 Q97 138 94 148" stroke="${c.outline}" stroke-width="1" opacity="0.3"/>
+    <text x="80" y="215" text-anchor="middle" font-family="serif" font-size="8" fill="${c.shine}" opacity="0.6">≫ Comienza ≪</text>
+    ` : ''}
+  </svg>`;
+}
+
+// ==========================================
+//  STATS
+// ==========================================
+
+function renderStats() {
+  document.getElementById('statStreak').textContent = state.streak;
+  document.getElementById('statBest').textContent = state.bestStreak;
+  document.getElementById('statTotal').textContent = state.totalDays;
+  const stageIdx = MASCOT_STAGES.indexOf(getMascotStage(state.streak));
+  document.getElementById('statLevel').textContent = stageIdx + 1;
+}
+
+// ==========================================
+//  CALENDAR
+// ==========================================
+
+function renderCalendar() {
+  const now = new Date();
+  const year = now.getFullYear();
+  const month = now.getMonth();
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+  const today = now.getDate();
+
+  let html = '';
+  for (let d = 1; d <= daysInMonth && d <= 28; d++) {
+    const ds = `${year}-${String(month+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    let cls = 'cal-day';
+    if (d === today) cls += ' today';
+    else if (d < today && state.completedDates.includes(ds)) cls += ' completed';
+    else if (d < today && !state.completedDates.includes(ds)) cls += ' missed';
+
+    html += `<div class="${cls}">${d}</div>`;
+  }
+  document.getElementById('calendarStrip').innerHTML = html;
+}
+
+// ==========================================
+//  IDEAS BANK
+// ==========================================
+
+function generateNewIdeas() {
+  const allIdxs = IDEAS.map((_, i) => i);
+  const shuffled = allIdxs.sort(() => Math.random() - 0.5).slice(0, 4);
+  state.bankIdeas = shuffled;
+  renderIdeasBank();
+}
+
+function renderIdeasBank() {
+  if (!state.bankIdeas.length) {
+    const allIdxs = IDEAS.map((_, i) => i).filter(i => i !== state.currentIdeaIndex);
+    state.bankIdeas = allIdxs.slice(0, 4);
+  }
+
+  const container = document.getElementById('ideasBank');
+  let html = '';
+  state.bankIdeas.forEach((idx, i) => {
+    const idea = IDEAS[idx];
+    html += `<div class="mini-idea-card" onclick="loadIdea(${idx})">
+      <div class="mini-idea-title">${idea.title}</div>
+      <div class="mini-idea-meta">${idea.category}</div>
+      <div class="mini-idea-done">✓</div>
+    </div>`;
+  });
+  container.innerHTML = html;
+}
+
+function loadIdea(idx) {
+  state.currentIdeaIndex = idx;
+  renderIdea();
+  selectNetwork(state.currentNetwork);
+}
+
+// ==========================================
+//  EMAIL
+// ==========================================
+
+function subscribeEmail() {
+  const email = document.getElementById('emailInput').value.trim();
+  if (!email || !email.includes('@')) {
+    showToast('Por favor ingresa un correo válido.');
+    return;
+  }
+
+  if (!state.subscribedEmails.includes(email)) {
+    state.subscribedEmails.push(email);
+  }
+
+  saveState();
+
+  document.getElementById('emailInput').style.display = 'none';
+  document.querySelector('.email-btn').style.display = 'none';
+  document.getElementById('emailSuccess').style.display = 'block';
+
+  showToast(`✓ ${email} registrado. ¡Tu primer recordatorio llega mañana!`);
+}
+
+// ==========================================
+//  MODAL
+// ==========================================
+
+function showStreakInfo() {
+  const stageIdx = MASCOT_STAGES.indexOf(getMascotStage(state.streak));
+  const nextStage = MASCOT_STAGES[Math.min(stageIdx + 1, MASCOT_STAGES.length - 1)];
+  const daysToNext = stageIdx < MASCOT_STAGES.length - 1 ? nextStage.min - state.streak : 0;
+
+  document.getElementById('modalTitle').textContent = `${getMascotStage(state.streak).name}`;
+
+  const stageDescriptions = [
+    'Tu mascota apenas comienza a tomar forma. ¡Publica tu primer contenido hoy para empezar la transformación!',
+    'La figura comienza a definirse. El molde captura la esencia de lo que será.',
+    'La cera revela las formas con mayor precisión. Tu constancia está dando forma a algo hermoso.',
+    'El bronce líquido entra en el molde. El calor de tu dedicación transforma el material.',
+    'La pieza se pule y revela su brillo natural. Tu mascota resplandece con cada día cumplido.',
+    'Una escultura terminada. La figura completa se alza con dignidad y permanencia.',
+    'La obra maestra. Tu constancia ha creado algo que trasciende el tiempo — como el bronce mismo.'
+  ];
+
+  const body = `<p>${stageDescriptions[stageIdx]}</p>
+    <p><strong style="color:var(--gold-light)">Racha actual:</strong> ${state.streak} días</p>
+    <p><strong style="color:var(--gold-light)">Mejor racha:</strong> ${state.bestStreak} días</p>
+    ${daysToNext > 0 ? `<p><strong style="color:var(--bronze-light)">Días para el siguiente nivel:</strong> ${daysToNext} día${daysToNext !== 1 ? 's' : ''}</p>` : '<p style="color:#6dba8d">🏆 ¡Nivel máximo alcanzado! Eres una leyenda del bronce.</p>'}
+    <br>
+    <p style="font-size:11px;color:var(--text-muted)">El contenido consistente es lo que diferencia a las empresas que crecen de las que se estancan. Cada día que publicas, Transformación Inspirada llega a nuevas personas que podrían convertirse en clientes.</p>`;
+
+  document.getElementById('modalBody').innerHTML = body;
+  document.getElementById('streakModal').classList.add('active');
+}
+
+function closeModal() {
+  document.getElementById('streakModal').classList.remove('active');
+}
+
+document.getElementById('streakModal').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+
+// ==========================================
+//  TOAST
+// ==========================================
+
+function showToast(msg) {
+  const toast = document.getElementById('toast');
+  toast.textContent = msg;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 4000);
+}
+
+// ==========================================
+//  START
+// ==========================================
+
+init();
+</script>
+</body>
+</html>

@@ -1,0 +1,1348 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Transformación Inspirada SAS — Arte · Fuerza · Legado</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cinzel:wght@400;600;700;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black:      #0D0C0A;
+    --graphite:   #1A1916;
+    --graphite2:  #242220;
+    --graphite3:  #2E2B28;
+    --bronze:     #C4956A;
+    --bronze-dark:#8B5E3C;
+    --bronze-deep:#5A3520;
+    --gold:       #D4AF37;
+    --gold-hot:   #F0C040;
+    --gold-pale:  #F5DFA0;
+    --copper:     #4A2C10;
+    --cream:      #F0E8D8;
+    --text-dim:   #8A7A60;
+  }
+
+  *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Cormorant Garamond', serif;
+    background: var(--black);
+    color: var(--cream);
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* ══ CURSOR ══ */
+  #cur {
+    position: fixed; z-index: 9999; pointer-events: none;
+    width: 16px; height: 16px;
+    border: 1.5px solid var(--gold);
+    border-radius: 50%;
+    transform: translate(-50%,-50%);
+    transition: width .2s, height .2s, background .2s;
+    mix-blend-mode: difference;
+  }
+  #cur.big { width: 44px; height: 44px; background: rgba(212,175,55,.1); }
+
+  /* ══ NAV ══ */
+  nav {
+    position: fixed; top:0; left:0; right:0; z-index:200;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 64px; height: 76px;
+    transition: background .4s, border-color .4s;
+    border-bottom: 1px solid transparent;
+  }
+  nav.scrolled {
+    background: rgba(13,12,10,.94);
+    backdrop-filter: blur(18px);
+    border-color: rgba(212,175,55,.18);
+  }
+
+  .nav-brand {
+    display: flex; align-items: center; gap: 14px;
+    text-decoration: none;
+  }
+  .nav-bird { width: 42px; height: 42px; }
+  .nav-name {
+    font-family: 'Cinzel', serif;
+    font-size: 13px; font-weight: 700;
+    color: var(--gold); letter-spacing: 3px;
+    text-transform: uppercase; line-height: 1.15;
+  }
+  .nav-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 9px; letter-spacing: 4px;
+    color: var(--bronze); text-transform: uppercase; font-weight: 300;
+  }
+
+  .nav-links { display:flex; gap:36px; list-style:none; }
+  .nav-links a {
+    font-family: 'Cinzel', serif;
+    font-size: 9px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--bronze); text-decoration: none;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--gold-hot); }
+
+  .nav-cta {
+    font-family: 'Cinzel', serif;
+    font-size: 9px; letter-spacing: 3px; text-transform: uppercase;
+    padding: 10px 22px;
+    border: 1px solid var(--gold);
+    color: var(--gold) !important;
+    text-decoration: none;
+    transition: all .3s;
+    cursor: none;
+  }
+  .nav-cta:hover { background: var(--gold); color: var(--black) !important; }
+
+  /* ══ HERO ══ */
+  .hero {
+    position: relative; height: 100vh; min-height: 720px;
+    display: flex; align-items: center; overflow: hidden;
+  }
+
+  /* Grid background like the PDF */
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0; z-index: 0;
+    background:
+      linear-gradient(rgba(212,175,55,.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(212,175,55,.06) 1px, transparent 1px),
+      radial-gradient(ellipse 70% 70% at 50% 50%, rgba(90,53,32,.3) 0%, transparent 65%),
+      var(--black);
+    background-size: 80px 80px, 80px 80px, 100% 100%, 100% 100%;
+  }
+
+  /* Faint circle guide like construction lines */
+  .hero::after {
+    content: '';
+    position: absolute; z-index: 0;
+    width: 70vmin; height: 70vmin;
+    border: 1px solid rgba(212,175,55,.07);
+    border-radius: 50%;
+    top: 50%; left: 50%; transform: translate(-50%, -52%);
+  }
+
+  .hero-content {
+    position: relative; z-index: 2;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 0;
+    width: 100%; padding: 0 64px;
+  }
+
+  .hero-left {}
+
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 12px;
+    margin-bottom: 24px;
+  }
+  .hero-tag-line { width: 36px; height: 1px; background: var(--gold); }
+  .hero-tag span {
+    font-family: 'Cinzel', serif;
+    font-size: 9px; letter-spacing: 5px; text-transform: uppercase;
+    color: var(--gold); font-weight: 600;
+  }
+
+  .hero-h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(64px, 8vw, 108px);
+    line-height: .95;
+    color: var(--cream);
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+  }
+  .hero-h1 .gold { color: var(--gold-hot); }
+  .hero-h1 .block {
+    display: block;
+    background: linear-gradient(90deg, var(--gold) 0%, var(--gold-hot) 40%, var(--gold-pale) 60%, var(--gold) 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    animation: shine 4s linear infinite;
+  }
+  @keyframes shine { to { background-position: 200% center; } }
+
+  .hero-tagline {
+    font-family: 'Cinzel', serif;
+    font-size: 11px; letter-spacing: 8px; text-transform: uppercase;
+    color: var(--bronze); margin-bottom: 32px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .hero-tagline .dot { color: var(--gold); }
+
+  .hero-desc {
+    font-size: 15px; font-weight: 300;
+    color: rgba(240,232,216,.65);
+    line-height: 1.9; max-width: 440px;
+    margin-bottom: 44px;
+    letter-spacing: .3px;
+  }
+
+  .hero-btns { display: flex; gap: 16px; align-items: center; }
+
+  .btn-gold {
+    font-family: 'Cinzel', serif;
+    font-size: 9px; letter-spacing: 3px; text-transform: uppercase;
+    padding: 15px 36px;
+    background: var(--gold);
+    color: var(--black);
+    border: none; text-decoration: none;
+    font-weight: 700;
+    transition: all .3s; cursor: none;
+    display: inline-flex; align-items: center; gap: 10px;
+    position: relative; overflow: hidden;
+  }
+  .btn-gold::before {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,.15), transparent);
+    transform: translateX(-100%); transition: transform .5s;
+  }
+  .btn-gold:hover::before { transform: translateX(100%); }
+  .btn-gold:hover { background: var(--gold-hot); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(212,175,55,.35); }
+
+  .btn-outline {
+    font-family: 'Cinzel', serif;
+    font-size: 9px; letter-spacing: 3px; text-transform: uppercase;
+    padding: 15px 28px;
+    border: 1px solid rgba(212,175,55,.4);
+    color: var(--bronze);
+    text-decoration: none;
+    transition: all .3s; cursor: none;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* Hero right — big condor SVG */
+  .hero-right {
+    display: flex; justify-content: center; align-items: center;
+    position: relative;
+  }
+
+  .hero-bird-wrap {
+    position: relative; width: 520px; height: 520px;
+    animation: hover 7s ease-in-out infinite;
+  }
+  @keyframes hover {
+    0%,100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-14px) rotate(.5deg); }
+  }
+
+  /* Glow behind bird */
+  .hero-bird-wrap::before {
+    content: '';
+    position: absolute; inset: 10%;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(212,175,55,.18) 0%, transparent 70%);
+    filter: blur(24px);
+    animation: pulse 4s ease-in-out infinite alternate;
+  }
+  @keyframes pulse { from { opacity:.5; } to { opacity:1; } }
+
+  .hero-bird-svg { width: 100%; height: 100%; position: relative; z-index: 1; }
+
+  .hero-scroll {
+    position: absolute; bottom: 36px; left: 64px; z-index:2;
+    display: flex; align-items: center; gap: 14px;
+  }
+  .scroll-bar {
+    width: 1px; height: 52px;
+    background: linear-gradient(180deg, transparent, var(--gold), transparent);
+    animation: scrollpulse 2s ease-in-out infinite;
+  }
+  @keyframes scrollpulse { 0%,100%{opacity:.3} 50%{opacity:1} }
+  .hero-scroll span {
+    font-family: 'Cinzel', serif;
+    font-size: 8px; letter-spacing: 4px; text-transform: uppercase;
+    color: var(--text-dim); writing-mode: vertical-rl;
+  }
+
+  /* ══ STATS ══ */
+  .stats {
+    display: grid; grid-template-columns: repeat(4,1fr);
+    border-top: 1px solid rgba(212,175,55,.15);
+    border-bottom: 1px solid rgba(212,175,55,.15);
+    background: var(--graphite);
+  }
+  .stat {
+    padding: 40px 20px; text-align: center;
+    border-right: 1px solid rgba(212,175,55,.1);
+  }
+  .stat:last-child { border-right: none; }
+  .stat-n {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 58px; color: var(--gold-hot);
+    line-height: 1; letter-spacing: 1px;
+    text-shadow: 0 0 30px rgba(212,175,55,.3);
+  }
+  .stat-l {
+    font-family: 'Cinzel', serif;
+    font-size: 8px; letter-spacing: 4px; text-transform: uppercase;
+    color: var(--text-dim); margin-top: 6px;
+  }
+
+  /* ══ CONCEPTO ══ */
+  .concepto {
+    display: grid; grid-template-columns: 1fr 1fr;
+    min-height: 600px;
+  }
+  .concepto-left {
+    background: var(--graphite2);
+    padding: 100px 80px;
+    display: flex; flex-direction: column; justify-content: center;
+    border-right: 1px solid rgba(212,175,55,.1);
+    position: relative; overflow: hidden;
+  }
+  .concepto-left::before {
+    content: '';
+    position: absolute; bottom: -80px; left: -80px;
+    width: 300px; height: 300px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(196,149,106,.08), transparent 70%);
+  }
+  .concepto-right {
+    background: var(--graphite);
+    padding: 100px 80px;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+
+  .section-label {
+    font-family: 'Cinzel', serif;
+    font-size: 9px; letter-spacing: 6px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 20px;
+    display: flex; align-items: center; gap: 14px;
+  }
+  .section-label::before { content:''; width:28px; height:1px; background:var(--gold); }
+
+  .big-quote {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(24px, 3vw, 38px);
+    font-weight: 700; line-height: 1.2;
+    color: var(--cream);
+    margin-bottom: 28px;
+    letter-spacing: .5px;
+  }
+  .big-quote .g { color: var(--gold-hot); }
+
+  .accent-rule {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 28px;
+  }
+  .accent-rule-line { width: 40px; height: 1px; background: var(--gold); }
+  .accent-rule span { color: var(--gold); font-size: 10px; }
+
+  .body-text {
+    font-size: 14px; font-weight: 300;
+    color: rgba(240,232,216,.6);
+    line-height: 1.9; letter-spacing: .3px;
+    margin-bottom: 18px;
+  }
+
+  /* Palette section */
+  .palette-grid {
+    display: grid; grid-template-columns: repeat(4,1fr);
+    gap: 24px; margin-top: 16px;
+  }
+  .palette-item { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  .palette-circle {
+    width: 60px; height: 60px; border-radius: 50%;
+    border: 1px solid rgba(212,175,55,.2);
+    box-shadow: 0 4px 20px rgba(0,0,0,.4);
+  }
+  .palette-name {
+    font-family: 'Cinzel', serif;
+    font-size: 8px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--gold); text-align: center;
+  }
+  .palette-desc {
+    font-size: 11px; color: var(--text-dim);
+    text-align: center; line-height: 1.5; font-weight: 300;
+  }
+
+  /* ══ PROCESO ══ */
+  .proceso {
+    background: var(--black);
+    padding: 120px 64px;
+    position: relative; overflow: hidden;
+  }
+  .proceso::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(212,175,55,.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(212,175,55,.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .proceso-header {
+    text-align: center; margin-bottom: 80px; position: relative; z-index:1;
+  }
+
+  .section-h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(52px, 6vw, 80px);
+    letter-spacing: 4px; color: var(--cream); line-height: 1;
+    margin-bottom: 16px;
+  }
+  .section-h2 .g { color: var(--gold-hot); }
+
+  .proceso-steps {
+    display: grid; grid-template-columns: repeat(4,1fr);
+    gap: 2px; position: relative; z-index:1;
+    max-width: 1100px; margin: 0 auto;
+  }
+  .proceso-step {
+    background: var(--graphite2);
+    border: 1px solid rgba(212,175,55,.1);
+    padding: 40px 32px;
+    text-align: center;
+    transition: all .3s;
+    position: relative; overflow: hidden;
+    cursor: none;
+  }
+  .proceso-step::before {
+    content: '';
+    position: absolute; top:0; left:0; right:0;
+    height: 3px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transition: transform .4s;
+    transform-origin: left;
+  }
+  .proceso-step:hover::before { transform: scaleX(1); }
+  .proceso-step:hover { border-color: rgba(212,175,55,.3); background: var(--graphite3); }
+  .proceso-step:hover .step-num { text-shadow: 0 0 24px rgba(212,175,55,.6); }
+
+  .step-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 56px; color: rgba(212,175,55,.15);
+    line-height: 1; letter-spacing: 2px;
+    margin-bottom: 16px;
+    transition: all .3s;
+  }
+  .step-title {
+    font-family: 'Cinzel', serif;
+    font-size: 12px; font-weight: 700; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 12px;
+  }
+  .step-text {
+    font-size: 13px; font-weight: 300;
+    color: rgba(240,232,216,.5); line-height: 1.7;
+  }
+
+  /* ══ TUMBAGA SECTION ══ */
+  .tumbaga-section {
+    background: var(--graphite);
+    padding: 120px 64px;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: center;
+  }
+
+  .tumbaga-visual {
+    display: flex; justify-content: center; align-items: center;
+    position: relative;
+  }
+  .tumbaga-visual::before {
+    content: '';
+    position: absolute; inset: -20px;
+    border: 1px solid rgba(212,175,55,.1);
+  }
+  .tumbaga-visual svg { width: 360px; height: 360px; }
+
+  .big-letter {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(80px, 10vw, 140px);
+    letter-spacing: 8px; line-height: .9;
+    color: var(--gold-hot);
+    text-shadow: 0 0 60px rgba(240,192,64,.25);
+    margin-bottom: 16px;
+  }
+
+  .arte-fuerza {
+    font-family: 'Cinzel', serif;
+    font-size: 11px; letter-spacing: 8px;
+    text-transform: uppercase; color: var(--bronze);
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 32px;
+  }
+  .arte-fuerza .dot { color: var(--gold); font-size: 16px; }
+
+  /* ══ APLICACIONES ══ */
+  .aplicaciones {
+    background: var(--black);
+    padding: 120px 64px;
+  }
+  .apl-header { text-align:center; margin-bottom: 64px; }
+
+  .apl-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 3px;
+  }
+
+  .apl-cell {
+    position: relative; overflow: hidden; cursor: none;
+  }
+  .apl-cell:nth-child(1) { grid-row: span 2; }
+
+  .apl-inner {
+    background: var(--graphite2);
+    width: 100%; height: 100%;
+    min-height: 280px;
+    display: flex; align-items: center; justify-content: center;
+    border: 1px solid rgba(212,175,55,.08);
+    transition: border-color .3s;
+    position: relative; overflow: hidden;
+  }
+  .apl-cell:nth-child(1) .apl-inner { min-height: 560px; }
+  .apl-inner:hover { border-color: rgba(212,175,55,.3); }
+
+  .apl-inner svg { width: 80%; height: 80%; max-width: 280px; position: relative; z-index:1; }
+
+  .apl-glow {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 60% 60% at 50% 50%, rgba(212,175,55,.07), transparent 70%);
+  }
+
+  .apl-label {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    padding: 16px 20px;
+    background: linear-gradient(0deg, rgba(13,12,10,.9) 0%, transparent 100%);
+    font-family: 'Cinzel', serif;
+    font-size: 9px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--gold);
+    opacity: 0; transition: opacity .3s;
+  }
+  .apl-inner:hover .apl-label { opacity: 1; }
+
+  /* ══ CTA ══ */
+  .cta-section {
+    background: var(--graphite2);
+    padding: 140px 64px;
+    text-align: center;
+    position: relative; overflow: hidden;
+    border-top: 1px solid rgba(212,175,55,.15);
+    border-bottom: 1px solid rgba(212,175,55,.15);
+  }
+  .cta-section::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 60% 70% at 50% 50%, rgba(90,53,32,.35), transparent 70%);
+  }
+
+  .cta-inner { position: relative; z-index:1; max-width: 680px; margin: 0 auto; }
+
+  .cta-emblem {
+    display: flex; justify-content: center; margin-bottom: 36px;
+  }
+  .cta-emblem svg { width: 100px; height: 100px; opacity: .9; }
+
+  .cta-h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(52px, 7vw, 88px);
+    letter-spacing: 4px; line-height: .95;
+    color: var(--cream); margin-bottom: 24px;
+  }
+  .cta-h2 .g { color: var(--gold-hot); }
+
+  .cta-sub {
+    font-family: 'Cinzel', serif;
+    font-size: 10px; letter-spacing: 6px; text-transform: uppercase;
+    color: var(--bronze); margin-bottom: 36px;
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+  }
+  .cta-sub .dot { color: var(--gold); }
+
+  .cta-p {
+    font-size: 15px; font-weight: 300;
+    color: rgba(240,232,216,.55); line-height: 1.8;
+    max-width: 500px; margin: 0 auto 48px;
+  }
+
+  .cta-form {
+    display: flex; gap:0; max-width: 480px; margin: 0 auto 20px;
+  }
+  .cta-input {
+    flex: 1;
+    background: rgba(0,0,0,.5);
+    border: 1px solid rgba(212,175,55,.3);
+    border-right: none;
+    padding: 15px 20px;
+    color: var(--cream); font-family: 'Cormorant Garamond', serif;
+    font-size: 14px; outline: none; transition: border-color .2s;
+  }
+  .cta-input:focus { border-color: var(--gold); }
+  .cta-input::placeholder { color: var(--text-dim); }
+  .cta-btn {
+    font-family: 'Cinzel', serif;
+    font-size: 9px; letter-spacing: 3px; text-transform: uppercase;
+    padding: 15px 28px;
+    background: var(--gold);
+    color: var(--black);
+    border: 1px solid var(--gold);
+    font-weight: 700; cursor: none;
+    transition: background .2s;
+  }
+  .cta-btn:hover { background: var(--gold-hot); }
+
+  .cta-note {
+    font-family: 'Cinzel', serif;
+    font-size: 9px; letter-spacing: 2px;
+    color: var(--text-dim); text-transform: uppercase;
+  }
+
+  /* ══ FOOTER ══ */
+  footer {
+    background: #0A0908;
+    padding: 64px 64px 36px;
+    border-top: 1px solid rgba(212,175,55,.2);
+  }
+  .footer-top {
+    display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr;
+    gap: 60px; margin-bottom: 56px;
+  }
+  .footer-brand-desc {
+    font-size: 13px; font-weight: 300;
+    color: var(--text-dim); line-height: 1.8;
+    margin-top: 16px;
+  }
+  .footer-col-title {
+    font-family: 'Cinzel', serif;
+    font-size: 8px; letter-spacing: 4px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 20px; font-weight: 700;
+  }
+  .footer-col ul { list-style:none; }
+  .footer-col li { margin-bottom: 10px; }
+  .footer-col a {
+    font-size: 13px; font-weight: 300;
+    color: var(--text-dim); text-decoration: none; transition: color .2s;
+  }
+  .footer-col a:hover { color: var(--gold); }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(212,175,55,.12);
+    padding-top: 28px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .footer-copy {
+    font-family: 'Cinzel', serif;
+    font-size: 8px; letter-spacing: 2px; text-transform: uppercase;
+    color: rgba(138,122,96,.4);
+  }
+  .footer-mark {
+    font-family: 'Cinzel', serif;
+    font-size: 8px; letter-spacing: 5px; text-transform: uppercase;
+    color: rgba(212,175,55,.3);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .footer-mark::before, .footer-mark::after {
+    content:''; width:20px; height:1px; background: rgba(212,175,55,.25);
+  }
+
+  /* ══ ANIMS ══ */
+  .reveal {
+    opacity:0; transform: translateY(30px);
+    transition: opacity .7s ease, transform .7s ease;
+  }
+  .reveal.in { opacity:1; transform:translateY(0); }
+
+  /* ══ TOAST ══ */
+  #toast {
+    position:fixed; bottom:32px; right:32px; z-index:9000;
+    background: var(--graphite3); border: 1px solid var(--gold);
+    color: var(--cream); padding: 16px 24px;
+    font-family:'Cinzel',serif; font-size:11px; letter-spacing:2px;
+    text-transform:uppercase;
+    opacity:0; transform:translateY(16px);
+    transition:all .4s; pointer-events:none;
+  }
+  #toast.show { opacity:1; transform:translateY(0); }
+
+  /* ══ RESPONSIVE ══ */
+  @media(max-width:1024px){
+    nav{padding:0 28px;}
+    .hero-content{grid-template-columns:1fr; padding:0 28px; padding-top:100px;}
+    .hero-right{display:none;}
+    .concepto{grid-template-columns:1fr;}
+    .tumbaga-section{grid-template-columns:1fr; text-align:center;}
+    .tumbaga-visual{display:none;}
+    .proceso-steps{grid-template-columns:1fr 1fr;}
+    .footer-top{grid-template-columns:1fr 1fr; gap:36px;}
+    .stats{grid-template-columns:1fr 1fr;}
+    .stat:nth-child(2){border-right:none;}
+    .apl-grid{grid-template-columns:1fr 1fr; grid-template-rows:auto;}
+    .apl-cell:nth-child(1){grid-row:auto;}
+    .apl-cell:nth-child(1) .apl-inner{min-height:280px;}
+    .palette-grid{grid-template-columns:1fr 1fr;}
+  }
+  @media(max-width:768px){
+    #cur{display:none;} body{cursor:auto;}
+    nav .nav-links{display:none;}
+    .hero-content,.proceso,.tumbaga-section,.aplicaciones,.cta-section{padding-left:24px;padding-right:24px;}
+    .concepto-left,.concepto-right{padding:64px 24px;}
+    .section-h2{font-size:44px;}
+    .hero-h1{font-size:60px;}
+    .big-letter{font-size:72px;}
+    .footer-top{grid-template-columns:1fr;gap:28px;}
+    footer{padding:48px 24px 28px;}
+    .footer-bottom{flex-direction:column;gap:12px;text-align:center;}
+    .proceso-steps{grid-template-columns:1fr;}
+    .cta-form{flex-direction:column;}
+    .cta-input{border-right:1px solid rgba(212,175,55,.3);border-bottom:none;}
+  }
+</style>
+</head>
+<body>
+
+<div id="cur"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-brand">
+    <!-- Condor icon line version -->
+    <svg class="nav-bird" viewBox="0 0 80 60" fill="none">
+      <path d="M40 8 L40 52" stroke="#D4AF37" stroke-width="1.2"/>
+      <path d="M40 14 L8 30 L4 24 L40 8Z" fill="none" stroke="#C4956A" stroke-width="1" stroke-linejoin="round"/>
+      <path d="M40 14 L72 30 L76 24 L40 8Z" fill="none" stroke="#C4956A" stroke-width="1" stroke-linejoin="round"/>
+      <path d="M40 8 L8 30 L14 36 L40 22 L66 36 L72 30 L40 8Z" fill="rgba(196,149,106,.15)" stroke="#D4AF37" stroke-width=".8"/>
+      <path d="M40 22 L32 40 L40 52 L48 40 Z" fill="rgba(212,175,55,.2)" stroke="#D4AF37" stroke-width=".8"/>
+      <circle cx="40" cy="8" r="4" fill="none" stroke="#D4AF37" stroke-width="1"/>
+      <path d="M38 6 L36 4 M42 6 L44 4" stroke="#D4AF37" stroke-width=".7" stroke-linecap="round"/>
+    </svg>
+    <div>
+      <div class="nav-name">Transformación Inspirada</div>
+      <div class="nav-sub">SAS · Arte en Bronce · Colombia</div>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#concepto">Concepto</a></li>
+    <li><a href="#proceso">Proceso</a></li>
+    <li><a href="#galeria">Galería</a></li>
+    <li><a href="#contacto" class="nav-cta">Solicitar Obra</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-left">
+      <div class="hero-tag reveal">
+        <div class="hero-tag-line"></div>
+        <span>Colombia · Arte en Bronce · Desde 2006</span>
+      </div>
+      <h1 class="hero-h1 reveal">
+        <span class="block">TUMBAGA</span>
+        EL<br>
+        <span class="gold">GUARDIÁN</span><br>
+        FORJADO
+      </h1>
+      <div class="hero-tagline reveal">
+        <span>Arte</span><span class="dot">·</span>
+        <span>Fuerza</span><span class="dot">·</span>
+        <span>Legado</span>
+      </div>
+      <p class="hero-desc reveal">
+        El cóndor andino, fundido en bronce eterno. Transformación Inspirada SAS crea esculturas únicas que convierten el metal en legado — obras que la historia recordará.
+      </p>
+      <div class="hero-btns reveal">
+        <a href="#contacto" class="btn-gold">Encargar una Obra ›</a>
+        <a href="#proceso" class="btn-outline">Ver el Proceso</a>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="hero-bird-wrap">
+        <!-- Condor SVG hero — geometric bronze style -->
+        <svg class="hero-bird-svg" viewBox="0 0 500 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="bodyG" cx="35%" cy="28%" r="65%">
+              <stop offset="0%" stop-color="#C4956A"/>
+              <stop offset="50%" stop-color="#8B5E3C"/>
+              <stop offset="100%" stop-color="#5A3520"/>
+            </radialGradient>
+            <radialGradient id="wingG" cx="20%" cy="20%" r="80%">
+              <stop offset="0%" stop-color="#A07040"/>
+              <stop offset="100%" stop-color="#3D1C02"/>
+            </radialGradient>
+            <radialGradient id="glowG" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#D4AF37" stop-opacity=".25"/>
+              <stop offset="100%" stop-color="#D4AF37" stop-opacity="0"/>
+            </radialGradient>
+            <filter id="glow">
+              <feGaussianBlur stdDeviation="3" result="blur"/>
+              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+
+          <!-- Ambient glow -->
+          <ellipse cx="250" cy="280" rx="200" ry="160" fill="url(#glowG)"/>
+
+          <!-- LEFT WING — main feathers -->
+          <path d="M250 200 L60 160 L20 120 L55 148 L30 100 L70 138 L45 88 L90 132 L70 78 L115 128 L100 70 L140 125 L140 70 L165 128 L175 75 L185 132 L210 200Z" fill="url(#wingG)" stroke="#C4956A" stroke-width=".8" opacity=".95"/>
+          <!-- LEFT wing secondary layer -->
+          <path d="M250 200 L90 178 L50 155 L95 168 L65 145 L110 162 L90 145 L135 165 L125 148 L165 168 L200 200Z" fill="#6B3A1F" stroke="#A07040" stroke-width=".6" opacity=".7"/>
+
+          <!-- RIGHT WING — mirror -->
+          <path d="M250 200 L440 160 L480 120 L445 148 L470 100 L430 138 L455 88 L410 132 L430 78 L385 128 L400 70 L360 125 L360 70 L335 128 L325 75 L315 132 L290 200Z" fill="url(#wingG)" stroke="#C4956A" stroke-width=".8" opacity=".95"/>
+          <path d="M250 200 L410 178 L450 155 L405 168 L435 145 L390 162 L410 145 L365 165 L375 148 L335 168 L300 200Z" fill="#6B3A1F" stroke="#A07040" stroke-width=".6" opacity=".7"/>
+
+          <!-- BODY chest -->
+          <path d="M210 200 L225 280 L250 310 L275 280 L290 200 L265 188 L250 182 L235 188Z" fill="url(#bodyG)" stroke="#C4956A" stroke-width="1"/>
+          <!-- Body chevron details -->
+          <path d="M235 210 L250 205 L265 210 L262 225 L250 220 L238 225Z" fill="#D4AF37" opacity=".25"/>
+          <path d="M232 235 L250 228 L268 235 L264 252 L250 246 L236 252Z" fill="#D4AF37" opacity=".2"/>
+
+          <!-- TAIL feathers -->
+          <path d="M225 280 L210 340 L230 338 L250 310Z" fill="#6B3A1F" stroke="#8B5E3C" stroke-width=".8"/>
+          <path d="M275 280 L290 340 L270 338 L250 310Z" fill="#6B3A1F" stroke="#8B5E3C" stroke-width=".8"/>
+          <path d="M238 282 L232 352 L250 348 L268 352 L262 282Z" fill="#5A3520" stroke="#8B5E3C" stroke-width=".7"/>
+
+          <!-- NECK -->
+          <path d="M230 185 L235 155 L250 148 L265 155 L270 185Z" fill="url(#bodyG)" stroke="#C4956A" stroke-width=".8"/>
+          <!-- Neck scales -->
+          <path d="M238 178 L250 174 L262 178 L258 168 L250 165 L242 168Z" fill="#D4AF37" opacity=".2"/>
+          <path d="M240 166 L250 163 L260 166 L257 157 L250 155 L243 157Z" fill="#D4AF37" opacity=".15"/>
+
+          <!-- HEAD -->
+          <ellipse cx="250" cy="136" rx="30" ry="28" fill="url(#bodyG)" stroke="#C4956A" stroke-width="1"/>
+          <!-- Head brow ridge -->
+          <path d="M228 128 L250 122 L272 128" stroke="#D4AF37" stroke-width="1.2" opacity=".5"/>
+          <!-- Eye sockets -->
+          <ellipse cx="237" cy="132" rx="8" ry="9" fill="#3D1C02" stroke="#C4956A" stroke-width=".7"/>
+          <ellipse cx="263" cy="132" rx="8" ry="9" fill="#3D1C02" stroke="#C4956A" stroke-width=".7"/>
+          <!-- Eye shine -->
+          <circle cx="237" cy="132" r="4" fill="#D4AF37" opacity=".8" filter="url(#glow)"/>
+          <circle cx="263" cy="132" r="4" fill="#D4AF37" opacity=".8" filter="url(#glow)"/>
+          <circle cx="235" cy="130" r="1.5" fill="#F0C040"/>
+          <circle cx="261" cy="130" r="1.5" fill="#F0C040"/>
+
+          <!-- BEAK -->
+          <path d="M250 140 L268 148 L262 156 L250 152 L238 156 L232 148Z" fill="#8B5E3C" stroke="#C4956A" stroke-width=".8"/>
+          <path d="M250 140 L268 148 L250 152Z" fill="#6B4222"/>
+
+          <!-- TALONS / Feet suggestion -->
+          <path d="M235 307 L228 328 L222 335 L216 330 L220 322 L230 318Z" fill="#5A3520" stroke="#8B5E3C" stroke-width=".7"/>
+          <path d="M265 307 L272 328 L278 335 L284 330 L280 322 L270 318Z" fill="#5A3520" stroke="#8B5E3C" stroke-width=".7"/>
+
+          <!-- Crown feather tips glow -->
+          <path d="M245 110 L250 95 L255 110" stroke="#D4AF37" stroke-width="1.5" stroke-linecap="round" opacity=".6" filter="url(#glow)"/>
+
+          <!-- Construction circle (faint) like PDF branding guides -->
+          <circle cx="250" cy="220" r="180" fill="none" stroke="rgba(212,175,55,.06)" stroke-width="1"/>
+          <circle cx="250" cy="220" r="130" fill="none" stroke="rgba(212,175,55,.04)" stroke-width="1"/>
+
+          <!-- Gold edge highlights on wings -->
+          <path d="M60 160 L20 120" stroke="#D4AF37" stroke-width=".5" opacity=".5"/>
+          <path d="M440 160 L480 120" stroke="#D4AF37" stroke-width=".5" opacity=".5"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <div class="scroll-bar"></div>
+    <span>Descubrir</span>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat">
+    <div class="stat-n" data-target="340">0</div>
+    <div class="stat-l">Obras fundidas</div>
+  </div>
+  <div class="stat">
+    <div class="stat-n" data-target="18">0</div>
+    <div class="stat-l">Años de maestría</div>
+  </div>
+  <div class="stat">
+    <div class="stat-n" data-target="12">0</div>
+    <div class="stat-l">Países clientes</div>
+  </div>
+  <div class="stat">
+    <div class="stat-n" data-target="100">0</div>
+    <div class="stat-l">% piezas únicas</div>
+  </div>
+</div>
+
+<!-- CONCEPTO -->
+<section class="concepto" id="concepto">
+  <div class="concepto-left">
+    <div class="section-label reveal">Concepto</div>
+    <h2 class="big-quote reveal">
+      El <span class="g">Cóndor Andino,</span><br>
+      guardián del cielo<br>
+      fundido en metal eterno.
+    </h2>
+    <div class="accent-rule reveal">
+      <div class="accent-rule-line"></div>
+      <span>◆</span>
+      <div class="accent-rule-line"></div>
+    </div>
+    <p class="body-text reveal">
+      Túmbaga representa la unión entre arte, fuerza y trascendencia. El cóndor andino, guardián de los cielos, simboliza la transformación del metal en obras que perduran en el tiempo, inspiradas en el legado y la excelencia artesanal.
+    </p>
+    <p class="body-text reveal" style="color:rgba(212,175,55,.55);font-style:italic;font-size:13px;">
+      Tumbaga era el nombre que los Muiscas le daban a las aleaciones usadas en sus metales sagrados.
+    </p>
+  </div>
+
+  <div class="concepto-right">
+    <div class="section-label reveal">Paleta de Identidad</div>
+    <div class="palette-grid reveal">
+      <div class="palette-item">
+        <div class="palette-circle" style="background:#2A2724;box-shadow:0 0 20px rgba(0,0,0,.6)"></div>
+        <div class="palette-name">Grafito Profundo</div>
+        <div class="palette-desc">Elegancia, sofisticación y carácter institucional.</div>
+      </div>
+      <div class="palette-item">
+        <div class="palette-circle" style="background:#C4956A;box-shadow:0 0 20px rgba(196,149,106,.3)"></div>
+        <div class="palette-name">Bronce Envejecido</div>
+        <div class="palette-desc">Nobleza, tradición y valor que perdura en el tiempo.</div>
+      </div>
+      <div class="palette-item">
+        <div class="palette-circle" style="background:#5A3520;box-shadow:0 0 20px rgba(90,53,32,.4)"></div>
+        <div class="palette-name">Cobre Oscuro</div>
+        <div class="palette-desc">El metal en su estado más puro. Artesanía y transformación.</div>
+      </div>
+      <div class="palette-item">
+        <div class="palette-circle" style="background:linear-gradient(135deg,#D4AF37,#8B5E3C);box-shadow:0 0 20px rgba(212,175,55,.35)"></div>
+        <div class="palette-name">Acentos Metálicos</div>
+        <div class="palette-desc">Precisión, exclusividad y perfección artesanal.</div>
+      </div>
+    </div>
+
+    <div class="accent-rule reveal" style="margin-top:40px">
+      <div class="accent-rule-line"></div>
+      <span>◆</span>
+      <div class="accent-rule-line"></div>
+    </div>
+    <p class="body-text reveal" style="font-style:italic;font-size:13px;margin-top:20px;">
+      "Arte · Fuerza · Legado — los tres pilares que guían cada pieza forjada en Transformación Inspirada SAS."
+    </p>
+  </div>
+</section>
+
+<!-- PROCESO -->
+<section class="proceso" id="proceso">
+  <div class="proceso-header">
+    <div class="section-label reveal" style="justify-content:center">El proceso sagrado</div>
+    <h2 class="section-h2 reveal">DEL FUEGO AL <span class="g">BRONCE</span></h2>
+  </div>
+  <div class="proceso-steps">
+    <div class="proceso-step reveal">
+      <div class="step-num">01</div>
+      <div class="step-title">Consulta & Visión</div>
+      <p class="step-text">Una conversación para entender la historia, el significado y la escala. Definimos el espíritu de la obra antes del primer trazo.</p>
+    </div>
+    <div class="proceso-step reveal" style="transition-delay:.1s">
+      <div class="step-num">02</div>
+      <div class="step-title">Boceto & Maqueta</div>
+      <p class="step-text">El maestro escultor modela en arcilla o cera. Cada detalle se revisa hasta que la forma habla con precisión.</p>
+    </div>
+    <div class="proceso-step reveal" style="transition-delay:.2s">
+      <div class="step-num">03</div>
+      <div class="step-title">Fundición Cera Perdida</div>
+      <p class="step-text">La técnica milenaria que da nombre a nuestra mascota. El fuego transforma el metal — un proceso sin atajos ni prisas.</p>
+    </div>
+    <div class="proceso-step reveal" style="transition-delay:.3s">
+      <div class="step-num">04</div>
+      <div class="step-title">Acabado & Legado</div>
+      <p class="step-text">Pátina, pulido y sellado artesanal. Entrega con certificado de autenticidad y guía de conservación para generaciones.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TUMBAGA -->
+<section class="tumbaga-section" id="galeria">
+  <div class="tumbaga-visual">
+    <svg viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="tb" cx="40%" cy="30%" r="65%">
+          <stop offset="0%" stop-color="#C4956A"/>
+          <stop offset="60%" stop-color="#8B5E3C"/>
+          <stop offset="100%" stop-color="#3D1C02"/>
+        </radialGradient>
+        <radialGradient id="tbg" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#D4AF37" stop-opacity=".3"/>
+          <stop offset="100%" stop-color="#D4AF37" stop-opacity="0"/>
+        </radialGradient>
+        <filter id="tbglow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+      <ellipse cx="200" cy="230" rx="180" ry="140" fill="url(#tbg)"/>
+      <!-- Wings -->
+      <path d="M200 170 L40 130 L10 100 L48 125 L22 85 L62 115 L38 72 L80 108 L62 65 L104 104 L94 62 L128 106 L130 64 L152 112 L175 170Z" fill="url(#tb)" stroke="#D4AF37" stroke-width=".8" opacity=".95"/>
+      <path d="M200 170 L360 130 L390 100 L352 125 L378 85 L338 115 L362 72 L320 108 L338 65 L296 104 L306 62 L272 106 L270 64 L248 112 L225 170Z" fill="url(#tb)" stroke="#D4AF37" stroke-width=".8" opacity=".95"/>
+      <!-- Body -->
+      <path d="M175 170 L185 235 L200 258 L215 235 L225 170 L204 160 L200 157 L196 160Z" fill="url(#tb)" stroke="#C4956A" stroke-width="1"/>
+      <!-- Tail -->
+      <path d="M185 235 L178 290 L200 285 L222 290 L215 235Z" fill="#5A3520" stroke="#8B5E3C" stroke-width=".8"/>
+      <!-- Neck + head -->
+      <path d="M186 158 L190 132 L200 126 L210 132 L214 158Z" fill="url(#tb)" stroke="#C4956A" stroke-width=".8"/>
+      <ellipse cx="200" cy="116" rx="26" ry="24" fill="url(#tb)" stroke="#C4956A" stroke-width="1"/>
+      <!-- Eyes -->
+      <ellipse cx="190" cy="112" rx="6.5" ry="7.5" fill="#2A1008" stroke="#C4956A" stroke-width=".7"/>
+      <ellipse cx="210" cy="112" rx="6.5" ry="7.5" fill="#2A1008" stroke="#C4956A" stroke-width=".7"/>
+      <circle cx="190" cy="112" r="3.5" fill="#D4AF37" opacity=".9" filter="url(#tbglow)"/>
+      <circle cx="210" cy="112" r="3.5" fill="#D4AF37" opacity=".9" filter="url(#tbglow)"/>
+      <!-- Beak -->
+      <path d="M200 120 L214 127 L209 134 L200 130 L191 134 L186 127Z" fill="#6B3A1F" stroke="#C4956A" stroke-width=".7"/>
+      <!-- Shine overlay -->
+      <path d="M166 102 Q180 88 200 84 Q220 88 234 102" stroke="#D4AF37" stroke-width="1.2" fill="none" opacity=".4"/>
+      <!-- Chest diamond -->
+      <path d="M192 182 L200 178 L208 182 L205 196 L200 192 L195 196Z" fill="#D4AF37" opacity=".3"/>
+      <!-- Construction circle -->
+      <circle cx="200" cy="190" r="155" fill="none" stroke="rgba(212,175,55,.08)" stroke-width="1" stroke-dasharray="4 8"/>
+    </svg>
+  </div>
+
+  <div>
+    <div class="section-label reveal">Símbolo Tumbaga</div>
+    <div class="big-letter reveal">TÚMBAGA</div>
+    <div class="arte-fuerza reveal">
+      <span>Arte</span><span class="dot">·</span>
+      <span>Fuerza</span><span class="dot">·</span>
+      <span>Legado</span>
+    </div>
+    <p class="body-text reveal">
+      El Guardián Forjado es el símbolo de Transformación Inspirada. Un cóndor andino en bronce que unifica la herencia prehispánica de Colombia con la excelencia artesanal contemporánea.
+    </p>
+    <p class="body-text reveal">
+      Sus alas abiertas representan la amplitud de nuestro arte. Sus ojos dorados, la precisión de nuestra maestría. Su metal, el mismo que los Muiscas llamaban Tumbaga — aleación sagrada de oro, plata y cobre.
+    </p>
+    <div class="accent-rule reveal" style="margin-top:32px">
+      <div class="accent-rule-line"></div>
+      <span>◆</span>
+      <div class="accent-rule-line"></div>
+    </div>
+  </div>
+</section>
+
+<!-- APLICACIONES -->
+<section class="aplicaciones">
+  <div class="apl-header reveal">
+    <div class="section-label" style="justify-content:center">Aplicaciones</div>
+    <h2 class="section-h2">EL <span class="g">BRONCE</span> VIVE</h2>
+  </div>
+  <div class="apl-grid">
+    <!-- Escultura grande -->
+    <div class="apl-cell">
+      <div class="apl-inner">
+        <div class="apl-glow"></div>
+        <svg viewBox="0 0 240 400" fill="none">
+          <defs>
+            <radialGradient id="ag1" cx="35%" cy="25%" r="65%">
+              <stop offset="0%" stop-color="#C4956A"/>
+              <stop offset="100%" stop-color="#3D1C02"/>
+            </radialGradient>
+          </defs>
+          <!-- Trophy condor on pedestal -->
+          <path d="M120 80 L30 55 L8 32 L38 48 L18 22 L52 42 L36 16 L68 38 L56 12 L84 36 L108 80Z" fill="url(#ag1)" stroke="#C4956A" stroke-width=".7"/>
+          <path d="M120 80 L210 55 L232 32 L202 48 L222 22 L188 42 L204 16 L172 38 L184 12 L156 36 L132 80Z" fill="url(#ag1)" stroke="#C4956A" stroke-width=".7"/>
+          <path d="M108 80 L114 130 L120 148 L126 130 L132 80 L122 74 L120 72 L118 74Z" fill="url(#ag1)" stroke="#C4956A" stroke-width=".8"/>
+          <path d="M114 130 L108 172 L120 168 L132 172 L126 130Z" fill="#5A3520" stroke="#7A5230" stroke-width=".6"/>
+          <path d="M108 72 L112 56 L120 52 L128 56 L132 72Z" fill="url(#ag1)"/>
+          <ellipse cx="120" cy="44" rx="20" ry="18" fill="url(#ag1)" stroke="#C4956A" stroke-width=".8"/>
+          <ellipse cx="113" cy="41" rx="5" ry="6" fill="#2A1008"/>
+          <ellipse cx="127" cy="41" rx="5" ry="6" fill="#2A1008"/>
+          <circle cx="113" cy="41" r="2.5" fill="#D4AF37" opacity=".9"/>
+          <circle cx="127" cy="41" r="2.5" fill="#D4AF37" opacity=".9"/>
+          <path d="M120 48 L129 52 L126 57 L120 55 L114 57 L111 52Z" fill="#6B3A1F" stroke="#C4956A" stroke-width=".5"/>
+          <!-- Pedestal -->
+          <rect x="70" y="175" width="100" height="18" rx="1" fill="#3D1C02" stroke="#B8860B" stroke-width=".5"/>
+          <rect x="60" y="193" width="120" height="10" rx="1" fill="#2A1002" stroke="#8B5E3C" stroke-width=".4"/>
+          <rect x="52" y="203" width="136" height="60" fill="#1A0E04" stroke="#5A3520" stroke-width=".5"/>
+          <text x="120" y="238" text-anchor="middle" font-family="serif" font-size="8" fill="#B8860B" letter-spacing="2" opacity=".7">TRANSFORMACIÓN</text>
+          <text x="120" y="252" text-anchor="middle" font-family="serif" font-size="7" fill="#8B5E3C" letter-spacing="1.5" opacity=".6">INSPIRADA SAS</text>
+          <text x="120" y="264" text-anchor="middle" font-family="serif" font-size="5" fill="#6B3A1F" letter-spacing="2" opacity=".5">ARTE · FUERZA · LEGADO</text>
+          <rect x="52" y="263" width="136" height="8" rx="1" fill="#120A04" stroke="#3D1C02" stroke-width=".4"/>
+        </svg>
+        <div class="apl-label">Aplicación en Escultura</div>
+      </div>
+    </div>
+    <!-- Placa -->
+    <div class="apl-cell">
+      <div class="apl-inner">
+        <div class="apl-glow"></div>
+        <svg viewBox="0 0 240 220" fill="none">
+          <defs><radialGradient id="ag2" cx="30%" cy="25%" r="60%"><stop offset="0%" stop-color="#C4956A"/><stop offset="100%" stop-color="#4A2810"/></radialGradient></defs>
+          <!-- Placa en bronce -->
+          <rect x="20" y="20" width="200" height="180" rx="2" fill="#2A1608" stroke="#8B5E3C" stroke-width="1"/>
+          <rect x="26" y="26" width="188" height="168" rx="1" fill="none" stroke="rgba(180,134,11,.3)" stroke-width=".5"/>
+          <!-- Bird on plaque -->
+          <path d="M120 65 L75 54 L60 42 L78 50 L66 36 L84 46 L75 32 L94 44 L108 65Z" fill="url(#ag2)" stroke="#C4956A" stroke-width=".6"/>
+          <path d="M120 65 L165 54 L180 42 L162 50 L174 36 L156 46 L165 32 L146 44 L132 65Z" fill="url(#ag2)" stroke="#C4956A" stroke-width=".6"/>
+          <path d="M108 65 L113 95 L120 104 L127 95 L132 65 L122 60 L120 58 L118 60Z" fill="url(#ag2)" stroke="#C4956A" stroke-width=".6"/>
+          <path d="M108 58 L112 45 L120 42 L128 45 L132 58Z" fill="url(#ag2)"/>
+          <ellipse cx="120" cy="34" rx="14" ry="13" fill="url(#ag2)" stroke="#C4956A" stroke-width=".6"/>
+          <ellipse cx="115" cy="31" rx="4" ry="4.5" fill="#1A0804"/>
+          <ellipse cx="125" cy="31" rx="4" ry="4.5" fill="#1A0804"/>
+          <circle cx="115" cy="31" r="2" fill="#D4AF37" opacity=".8"/>
+          <circle cx="125" cy="31" r="2" fill="#D4AF37" opacity=".8"/>
+          <!-- Text on plaque -->
+          <text x="120" y="126" text-anchor="middle" font-family="serif" font-size="10" fill="#B8860B" letter-spacing="1.5" opacity=".9">TRANSFORMACIÓN</text>
+          <text x="120" y="142" text-anchor="middle" font-family="serif" font-size="9" fill="#C4956A" letter-spacing="2" opacity=".8">INSPIRADA SAS</text>
+          <line x1="60" y1="152" x2="180" y2="152" stroke="#B8860B" stroke-width=".5" opacity=".4"/>
+          <text x="120" y="165" text-anchor="middle" font-family="serif" font-size="7" fill="#8B5E3C" letter-spacing="3" opacity=".7">ARTE · FUERZA · LEGADO</text>
+          <!-- Corner ornaments -->
+          <path d="M28 28 L36 28 M28 28 L28 36" stroke="#B8860B" stroke-width=".5" opacity=".5"/>
+          <path d="M212 28 L204 28 M212 28 L212 36" stroke="#B8860B" stroke-width=".5" opacity=".5"/>
+          <path d="M28 192 L36 192 M28 192 L28 184" stroke="#B8860B" stroke-width=".5" opacity=".5"/>
+          <path d="M212 192 L204 192 M212 192 L212 184" stroke="#B8860B" stroke-width=".5" opacity=".5"/>
+        </svg>
+        <div class="apl-label">Aplicación en Placa</div>
+      </div>
+    </div>
+    <!-- Logo aplicado -->
+    <div class="apl-cell">
+      <div class="apl-inner">
+        <div class="apl-glow"></div>
+        <svg viewBox="0 0 240 220" fill="none">
+          <defs><radialGradient id="ag3" cx="40%" cy="30%" r="60%"><stop offset="0%" stop-color="#C4956A"/><stop offset="100%" stop-color="#3D1C02"/></radialGradient></defs>
+          <rect width="240" height="220" fill="#0D0C0A"/>
+          <!-- Logo completo sobre negro -->
+          <path d="M120 60 L65 46 L48 34 L70 44 L56 28 L76 40 L65 22 L86 37 L78 20 L100 36 L108 60Z" fill="url(#ag3)" stroke="#D4AF37" stroke-width=".6"/>
+          <path d="M120 60 L175 46 L192 34 L170 44 L184 28 L164 40 L175 22 L154 37 L162 20 L140 36 L132 60Z" fill="url(#ag3)" stroke="#D4AF37" stroke-width=".6"/>
+          <path d="M108 60 L113 88 L120 98 L127 88 L132 60 L122 54 L120 52 L118 54Z" fill="url(#ag3)" stroke="#C4956A" stroke-width=".7"/>
+          <path d="M113 88 L108 118 L120 115 L132 118 L127 88Z" fill="#4A2810" stroke="#6B3A1F" stroke-width=".5"/>
+          <path d="M108 53 L112 40 L120 37 L128 40 L132 53Z" fill="url(#ag3)"/>
+          <ellipse cx="120" cy="28" rx="16" ry="14" fill="url(#ag3)" stroke="#D4AF37" stroke-width=".8"/>
+          <ellipse cx="114" cy="25" rx="4.5" ry="5" fill="#1A0804"/>
+          <ellipse cx="126" cy="25" rx="4.5" ry="5" fill="#1A0804"/>
+          <circle cx="114" cy="25" r="2.5" fill="#D4AF37" opacity=".9"/>
+          <circle cx="126" cy="25" r="2.5" fill="#D4AF37" opacity=".9"/>
+          <path d="M120 32 L128 36 L125 41 L120 39 L115 41 L112 36Z" fill="#5A3520" stroke="#C4956A" stroke-width=".5"/>
+          <!-- "TRANSFORMACIÓN INSPIRADA SAS" text -->
+          <text x="120" y="142" text-anchor="middle" font-family="serif" font-size="14" fill="#D4AF37" letter-spacing="2" font-weight="600" opacity=".95">TRANSFORMACIÓN</text>
+          <text x="120" y="160" text-anchor="middle" font-family="serif" font-size="12" fill="#C4956A" letter-spacing="3" opacity=".85">INSPIRADA SAS</text>
+          <line x1="55" y1="170" x2="185" y2="170" stroke="rgba(212,175,55,.3)" stroke-width=".5"/>
+          <text x="120" y="183" text-anchor="middle" font-family="serif" font-size="8" fill="#8B5E3C" letter-spacing="4" opacity=".7">ARTE · FUERZA · LEGADO</text>
+        </svg>
+        <div class="apl-label">Identidad Completa</div>
+      </div>
+    </div>
+    <!-- Empaque premium -->
+    <div class="apl-cell">
+      <div class="apl-inner">
+        <div class="apl-glow"></div>
+        <svg viewBox="0 0 240 220" fill="none">
+          <defs><radialGradient id="ag4" cx="30%" cy="20%" r="65%"><stop offset="0%" stop-color="#C4956A"/><stop offset="100%" stop-color="#3D1C02"/></radialGradient></defs>
+          <!-- Premium box / libro -->
+          <path d="M60 60 L60 170 L180 170 L180 60 Z" fill="#1A1208" stroke="#6B3A1F" stroke-width="1"/>
+          <!-- Spine -->
+          <path d="M60 60 L45 72 L45 182 L60 170Z" fill="#0D0A04" stroke="#5A3520" stroke-width=".8"/>
+          <path d="M45 72 L165 72 L180 60 L60 60Z" fill="#141008" stroke="#5A3520" stroke-width=".8"/>
+          <!-- Gold foil stamp on cover -->
+          <path d="M120 82 L94 76 L84 68 L96 74 L88 62 L100 70 L108 82Z" fill="url(#ag4)" stroke="#D4AF37" stroke-width=".5"/>
+          <path d="M120 82 L146 76 L156 68 L144 74 L152 62 L140 70 L132 82Z" fill="url(#ag4)" stroke="#D4AF37" stroke-width=".5"/>
+          <path d="M108 82 L112 100 L120 106 L128 100 L132 82 L122 78 L120 76 L118 78Z" fill="url(#ag4)" stroke="#C4956A" stroke-width=".5"/>
+          <path d="M108 76 L112 66 L120 64 L128 66 L132 76Z" fill="url(#ag4)"/>
+          <ellipse cx="120" cy="57" rx="12" ry="10" fill="url(#ag4)" stroke="#D4AF37" stroke-width=".6"/>
+          <circle cx="115" cy="54" r="3" fill="#1A0804"/>
+          <circle cx="125" cy="54" r="3" fill="#1A0804"/>
+          <circle cx="115" cy="54" r="1.5" fill="#D4AF37" opacity=".9"/>
+          <circle cx="125" cy="54" r="1.5" fill="#D4AF37" opacity=".9"/>
+          <text x="120" y="126" text-anchor="middle" font-family="serif" font-size="9" fill="#D4AF37" letter-spacing="1" opacity=".9">TRANSFORMACIÓN</text>
+          <text x="120" y="140" text-anchor="middle" font-family="serif" font-size="7" fill="#C4956A" letter-spacing="2" opacity=".8">INSPIRADA SAS</text>
+          <line x1="80" y1="148" x2="160" y2="148" stroke="rgba(212,175,55,.25)" stroke-width=".4"/>
+          <text x="120" y="158" text-anchor="middle" font-family="serif" font-size="5.5" fill="#8B5E3C" letter-spacing="3" opacity=".6">ARTE · FUERZA · LEGADO</text>
+          <!-- Gold ribbon -->
+          <path d="M60 110 L45 110" stroke="#D4AF37" stroke-width="1.5" opacity=".6"/>
+        </svg>
+        <div class="apl-label">Empaque Premium</div>
+      </div>
+    </div>
+    <!-- Mockup institucional -->
+    <div class="apl-cell">
+      <div class="apl-inner">
+        <div class="apl-glow"></div>
+        <svg viewBox="0 0 240 220" fill="none">
+          <defs><radialGradient id="ag5" cx="35%" cy="25%" r="60%"><stop offset="0%" stop-color="#B08040"/><stop offset="100%" stop-color="#3D2010"/></radialGradient></defs>
+          <!-- Textured background like embossed -->
+          <rect width="240" height="220" fill="#141008"/>
+          <rect x="15" y="15" width="210" height="190" rx="1" fill="none" stroke="rgba(212,175,55,.08)" stroke-width="1"/>
+          <!-- Large condor wire/line version -->
+          <path d="M120 72 L46 56 L24 38 L54 52 L36 30 L66 46 L50 20 L80 40 L70 16 L96 38 L108 72Z" fill="none" stroke="#D4AF37" stroke-width=".7" opacity=".5"/>
+          <path d="M120 72 L194 56 L216 38 L186 52 L204 30 L174 46 L190 20 L160 40 L170 16 L144 38 L132 72Z" fill="none" stroke="#D4AF37" stroke-width=".7" opacity=".5"/>
+          <path d="M108 72 L113 104 L120 114 L127 104 L132 72 L122 66 L120 64 L118 66Z" fill="none" stroke="#D4AF37" stroke-width=".8" opacity=".5"/>
+          <path d="M108 64 L112 50 L120 46 L128 50 L132 64Z" fill="none" stroke="#D4AF37" stroke-width=".7" opacity=".5"/>
+          <ellipse cx="120" cy="36" rx="18" ry="16" fill="none" stroke="#D4AF37" stroke-width=".7" opacity=".5"/>
+          <!-- Filled version on top smaller -->
+          <path d="M120 130 L96 124 L86 116 L100 122 L90 108 L104 117 L112 130Z" fill="url(#ag5)" stroke="#C4956A" stroke-width=".5"/>
+          <path d="M120 130 L144 124 L154 116 L140 122 L150 108 L136 117 L128 130Z" fill="url(#ag5)" stroke="#C4956A" stroke-width=".5"/>
+          <path d="M112 130 L115 148 L120 154 L125 148 L128 130 L121 126 L120 125 L119 126Z" fill="url(#ag5)" stroke="#C4956A" stroke-width=".5"/>
+          <ellipse cx="120" cy="113" rx="11" ry="10" fill="url(#ag5)" stroke="#C4956A" stroke-width=".5"/>
+          <circle cx="116" cy="111" r="2.5" fill="#1A0804"/>
+          <circle cx="124" cy="111" r="2.5" fill="#1A0804"/>
+          <circle cx="116" cy="111" r="1.2" fill="#D4AF37" opacity=".9"/>
+          <circle cx="124" cy="111" r="1.2" fill="#D4AF37" opacity=".9"/>
+          <text x="120" y="175" text-anchor="middle" font-family="serif" font-size="9" fill="#D4AF37" letter-spacing="1.5" opacity=".8">TRANSFORMACIÓN</text>
+          <text x="120" y="189" text-anchor="middle" font-family="serif" font-size="7.5" fill="#C4956A" letter-spacing="2" opacity=".7">INSPIRADA SAS</text>
+        </svg>
+        <div class="apl-label">Identidad Institucional</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contacto">
+  <div class="cta-inner">
+    <div class="cta-emblem reveal">
+      <svg viewBox="0 0 100 100" fill="none">
+        <defs>
+          <radialGradient id="ctag" cx="40%" cy="30%" r="65%">
+            <stop offset="0%" stop-color="#D4AF37"/>
+            <stop offset="100%" stop-color="#8B5E3C"/>
+          </radialGradient>
+        </defs>
+        <path d="M50 22 L16 14 L6 6 L20 13 L12 4 L26 11 L50 22Z" fill="url(#ctag)" opacity=".9"/>
+        <path d="M50 22 L84 14 L94 6 L80 13 L88 4 L74 11 L50 22Z" fill="url(#ctag)" opacity=".9"/>
+        <path d="M42 22 L44 40 L50 46 L56 40 L58 22 L52 18 L50 17 L48 18Z" fill="url(#ctag)"/>
+        <path d="M42 17 L46 9 L50 7 L54 9 L58 17Z" fill="url(#ctag)"/>
+        <ellipse cx="50" cy="6" rx="8" ry="7" fill="url(#ctag)"/>
+        <circle cx="46" cy="4" r="2" fill="#D4AF37" opacity=".9"/>
+        <circle cx="54" cy="4" r="2" fill="#D4AF37" opacity=".9"/>
+        <path d="M44 46 L41 62 L50 60 L59 62 L56 46Z" fill="#8B5E3C" opacity=".8"/>
+        <rect x="30" y="64" width="40" height="8" rx="1" fill="#5A3520" stroke="#D4AF37" stroke-width=".4"/>
+        <rect x="26" y="72" width="48" height="16" fill="#3D1C02" stroke="#8B5E3C" stroke-width=".4"/>
+        <text x="50" y="83" text-anchor="middle" font-family="serif" font-size="4.5" fill="#B8860B" letter-spacing="1" opacity=".8">TUMBAGA</text>
+      </svg>
+    </div>
+
+    <h2 class="cta-h2 reveal">
+      SU HISTORIA<br>MERECE<br><span class="g">EL BRONCE</span>
+    </h2>
+    <div class="cta-sub reveal">
+      <span>Arte</span><span class="dot">·</span>
+      <span>Fuerza</span><span class="dot">·</span>
+      <span>Legado</span>
+    </div>
+    <p class="cta-p reveal">
+      Cada obra comienza con una conversación. Cuéntenos su visión — una persona, un momento, un símbolo — y Túmbaga le dará vida en bronce eterno.
+    </p>
+    <form class="cta-form reveal" onsubmit="handleCTA(event)">
+      <input class="cta-input" type="email" id="ctaEmail" placeholder="Su correo electrónico" required>
+      <button type="submit" class="cta-btn">Iniciar ›</button>
+    </form>
+    <p class="cta-note reveal">Encargos abiertos · Respondemos en 24 horas</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <a href="#" class="nav-brand">
+        <svg class="nav-bird" viewBox="0 0 80 60" fill="none">
+          <path d="M40 8 L40 52" stroke="#D4AF37" stroke-width="1.2"/>
+          <path d="M40 14 L8 30 L4 24 L40 8Z" fill="none" stroke="#C4956A" stroke-width="1"/>
+          <path d="M40 14 L72 30 L76 24 L40 8Z" fill="none" stroke="#C4956A" stroke-width="1"/>
+          <path d="M40 8 L8 30 L14 36 L40 22 L66 36 L72 30 L40 8Z" fill="rgba(196,149,106,.15)" stroke="#D4AF37" stroke-width=".8"/>
+          <path d="M40 22 L32 40 L40 52 L48 40Z" fill="rgba(212,175,55,.2)" stroke="#D4AF37" stroke-width=".8"/>
+          <circle cx="40" cy="8" r="4" fill="none" stroke="#D4AF37" stroke-width="1"/>
+        </svg>
+        <div>
+          <div class="nav-name">Transformación Inspirada</div>
+          <div class="nav-sub">SAS · Arte en Bronce</div>
+        </div>
+      </a>
+      <p class="footer-brand-desc">Esculturas únicas en bronce fundido. El legado de Colombia al mundo — Arte · Fuerza · Legado.</p>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Servicios</div>
+      <ul>
+        <li><a href="#">Esculturas por encargo</a></li>
+        <li><a href="#">Bustos y retratos</a></li>
+        <li><a href="#">Arte corporativo</a></li>
+        <li><a href="#">Monumentos</a></li>
+        <li><a href="#">Relieves decorativos</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Nosotros</div>
+      <ul>
+        <li><a href="#">El proceso Tumbaga</a></li>
+        <li><a href="#">Galería de obras</a></li>
+        <li><a href="#">Tiempos y precios</a></li>
+        <li><a href="#">Cuidado del bronce</a></li>
+        <li><a href="#">Preguntas frecuentes</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Contacto</div>
+      <ul>
+        <li><a href="#">Colombia · Internacional</a></li>
+        <li><a href="#">WhatsApp directo</a></li>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">LinkedIn</a></li>
+        <li><a href="#">Visitar el taller</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2025 Transformación Inspirada SAS · Todos los derechos reservados</p>
+    <div class="footer-mark">Túmbaga · El Guardián Forjado</div>
+    <p class="footer-copy">Bogotá, Colombia</p>
+  </div>
+</footer>
+
+<div id="toast"></div>
+
+<script>
+  // Cursor
+  const cur = document.getElementById('cur');
+  document.addEventListener('mousemove', e => {
+    cur.style.left = e.clientX + 'px';
+    cur.style.top = e.clientY + 'px';
+  });
+  document.querySelectorAll('a,button,.apl-inner,.proceso-step,.testimonial-card').forEach(el => {
+    el.addEventListener('mouseenter', () => cur.classList.add('big'));
+    el.addEventListener('mouseleave', () => cur.classList.remove('big'));
+  });
+
+  // Sticky nav
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 60));
+
+  // Reveal
+  const ro = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('in'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => ro.observe(el));
+
+  // Counter
+  function counter(el, target) {
+    let n = 0; const step = target / 55;
+    const t = setInterval(() => {
+      n = Math.min(n + step, target);
+      el.textContent = Math.floor(n) + (target === 100 ? '%' : '+');
+      if(n >= target) clearInterval(t);
+    }, 22);
+  }
+  const so = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if(e.isIntersecting) {
+        document.querySelectorAll('[data-target]').forEach(el => counter(el, +el.dataset.target));
+        so.disconnect();
+      }
+    });
+  }, { threshold: .5 });
+  const sb = document.querySelector('.stats');
+  if(sb) so.observe(sb);
+
+  // CTA form
+  function handleCTA(e) {
+    e.preventDefault();
+    const email = document.getElementById('ctaEmail').value;
+    const t = document.getElementById('toast');
+    t.textContent = `✦ Gracias. Nos comunicaremos con ${email} pronto.`;
+    t.classList.add('show');
+    document.getElementById('ctaEmail').value = '';
+    setTimeout(() => t.classList.remove('show'), 4000);
+  }
+</script>
+</body>
+</html>
